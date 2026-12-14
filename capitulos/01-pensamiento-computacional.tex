@@ -4,9 +4,9 @@
 \label{cap:01-pensamiento-computacional}
 \chaptermark{Pensamiento computacional}
 
-La capacidad de resolver problemas representa uno de los pilares fundamentales de las ciencias de la computación. Antes de construir un programa informático, es necesario comprender la situación que se desea solucionar, identificar sus componentes y establecer una estrategia que permita alcanzar los resultados esperados.
+Dos estudiantes revisan la lista de materiales para una exposición en Abancay. Uno pregunta cuánto costará la compra. La otra quiere saber qué podrían retirar del pedido si falta dinero. Los dos tienen la misma lista. ¿Pueden responder ambas preguntas con los mismos datos?
 
-Este capítulo introduce los fundamentos del pensamiento computacional como una metodología de razonamiento aplicable a diferentes situaciones de la vida cotidiana y del ámbito profesional.
+Para obtener el costo bastan los precios y las cantidades. Para decidir qué retirar hace falta conocer las prioridades del grupo. La primera tarea al analizar un problema consiste en precisar qué decisión se quiere tomar con el resultado.
 
 \begin{resultados}
   \begin{itemize}
@@ -18,17 +18,17 @@ Este capítulo introduce los fundamentos del pensamiento computacional como una 
 
 \section{La resolución de problemas en la vida cotidiana}
 
-Las personas se enfrentan constantemente a situaciones que requieren tomar decisiones y encontrar soluciones. Organizar un horario de estudios, administrar un presupuesto familiar, seleccionar una ruta de transporte o distribuir las actividades de un proyecto son ejemplos de problemas que requieren razonamiento y planificación.
+Un estudiante dispone de S/ 100 para la semana y debe comprar materiales el viernes. Si se pregunta cuánto podrá gastar, habrá que reservar antes el dinero del transporte y la alimentación. Si ya conoce el precio de los materiales, puede formular otra pregunta. ¿Cuánto le quedará después de pagarlos?
 
-Aunque estas actividades no siempre involucran el uso de computadoras, poseen características que permiten estudiarlas desde una perspectiva computacional.
+El orden temporal de los gastos es el mismo en ambos casos. Lo que cambia es el dato que se busca.
 
 \subsection{Concepto de problema}
 
-Un problema puede definirse como una situación en la que existe una diferencia entre un estado actual y un estado deseado, cuya transformación requiere la aplicación de determinadas acciones o procedimientos. La \RefFigura{fig:elementos-problema} representa esta transición.
+Plantear un problema exige describir de dónde se parte, qué se pretende conseguir y qué acciones se permiten. La \RefFigura{fig:elementos-problema} representa el paso de la situación inicial a la deseada.
 
 \FiguraLibro{02-elementos-problema}{Elementos generales de un problema}{fig:elementos-problema}
 
-Desde esta perspectiva, resolver un problema implica identificar la situación inicial, establecer el objetivo y determinar las acciones necesarias para alcanzarlo.
+Para el estudiante, el límite de S/ 100 restringe las compras posibles. Saber si le alcanza requiere estimar los gastos pendientes, incluso los que todavía no ha pagado.
 
 \Needspace{11\baselineskip}
 \subsection{Elementos de un problema}
@@ -37,17 +37,17 @@ Desde esta perspectiva, resolver un problema implica identificar la situación i
 
 \subsection{Ejemplo práctico: administración de un presupuesto semanal}
 
-Un estudiante dispone de S/ 100 para cubrir sus gastos semanales. Durante la semana necesita destinar dinero a transporte, alimentación y materiales educativos. Su objetivo es determinar cuánto dinero le quedará disponible después de cubrir dichos gastos. La \RefTabla{tab:presupuesto-semanal} reúne los importes del ejemplo.
+La \RefTabla{tab:presupuesto-semanal} reúne los gastos previstos. Antes de mirar las dos últimas filas, calcule cuánto podría destinar como máximo a materiales.
 
 \input{tablas/04-presupuesto-semanal}
 
-La solución consiste en identificar los gastos, calcular su suma y restar el resultado del presupuesto inicial.
+Después de separar S/ 25 para transporte y S/ 40 para alimentación, quedan S/ 35 para materiales. Si gasta S/ 15 en ellos, terminará la semana con S/ 20.
 
-El saldo se obtiene con la siguiente expresión.
+Podemos expresar el saldo en soles mediante la fórmula
 
 \[ S = P - (T + A + M) \]
 
-Las variables representan el saldo, el presupuesto inicial y los tres gastos.
+Cada letra representa un importe en la misma unidad.
 
 \begin{itemize}
 \item \(S\): saldo disponible.
@@ -57,93 +57,89 @@ Las variables representan el saldo, el presupuesto inicial y los tres gastos.
 \item \(M\): gasto de materiales.
 \end{itemize}
 
-Este ejemplo demuestra que una situación cotidiana puede transformarse en una solución organizada y expresarse mediante operaciones matemáticas. Posteriormente, este mismo procedimiento podrá representarse mediante un algoritmo e implementarse utilizando un lenguaje de programación.
+¿Qué cambiaría si el transporte costara S/ 3 más? El saldo bajaría a S/ 17. Esta predicción ofrece una comprobación rápida de la fórmula. Un resultado superior a S/ 20 indicaría que se sumó un gasto o se cambió el signo de la resta.
 
 \subsection{Etapas de la resolución de problemas}
 
 \FiguraLibro{03-etapas-resolucion}{Etapas de la resolución de problemas}{fig:etapas-resolucion}
 
-La aplicación sistemática de estas etapas facilita el desarrollo de soluciones organizadas. Cuando los resultados obtenidos no coinciden con los objetivos establecidos, es necesario revisar las decisiones adoptadas, identificar posibles errores y modificar la estrategia.
+Imagine que, al cerrar la semana, el estudiante cuenta solo S/ 12. La diferencia de S/ 8 podría deberse a un gasto omitido, a un precio distinto del previsto o a un error al sumar. Cada explicación conduce a una revisión diferente.
 
-Por consiguiente, la resolución de problemas debe comprenderse como un proceso que puede requerir múltiples intentos, evaluaciones y mejoras.
+Comprobar los recibos permite revisar las entradas. Repetir la suma permite revisar el cálculo. Si el estudiante quería saber cuánto efectivo llevaba el miércoles, hay que volver a la pregunta inicial y distinguir los gastos pagados de los previstos.
 
 \section{Problemas que pueden resolverse mediante computadoras}
 
-No todos los problemas de la vida cotidiana requieren una computadora para ser resueltos. Sin embargo, cuando una situación involucra operaciones repetitivas, grandes cantidades de información o decisiones que pueden expresarse mediante condiciones precisas, el uso de un sistema computacional puede facilitar considerablemente su solución. Para determinar si resulta conveniente emplear una computadora, es necesario examinar la naturaleza del problema y la posibilidad de representar sus datos y procedimientos de manera formal.
+Una suma semanal cabe en una hoja de papel. Una tienda que revisa cientos de productos cada mañana repite la misma comparación para cada artículo. Allí resulta útil describir el procedimiento con suficiente precisión para que una computadora lo ejecute de manera uniforme.
 
-\textcite[pp.~4–6]{farrell2013} explica que la ejecución de un programa implica realizar instrucciones y que, habitualmente, estas permiten recibir datos, procesarlos y producir resultados. También distingue los errores de sintaxis de los errores lógicos: un programa puede ejecutarse sin que su resultado sea correcto. Esta distinción permite comprender que la capacidad de procesamiento de una computadora no reemplaza el análisis previo del problema ni el diseño cuidadoso de la solución.
+\textcite[pp.~4–6]{farrell2013} distingue los errores que impiden interpretar una instrucción de los errores de lógica. Estos últimos pueden pasar inadvertidos durante la ejecución. Si la tienda invierte el sentido de la comparación, el programa entregará puntualmente una lista de productos que tienen existencias de sobra.
 
 \subsection{Características de los problemas computacionales}
 
-Un problema computacional es una situación que puede formularse de manera que una computadora ejecute un procedimiento para obtener una respuesta, generar un resultado o contribuir a una decisión. Para los problemas introductorios que se estudian en este libro, conviene reconocer las siguientes características:
+Para formular un problema computacional hay que poder describir una respuesta y un procedimiento ejecutable que la produzca a partir de datos representables. Estas cinco preguntas ayudan a evaluar una primera propuesta.
 
 \begin{itemize}
-\item Objetivo definido. Se puede establecer qué resultado se espera obtener.
-\item Datos representables. La información necesaria puede expresarse mediante números, textos, valores lógicos u otras representaciones digitales.
-\item Reglas identificables. Es posible especificar operaciones, condiciones o criterios para transformar los datos.
-\item Procedimiento ejecutable. Las operaciones pueden traducirse en instrucciones que una computadora sea capaz de realizar.
-\item Resultado evaluable. Se dispone de criterios para comprobar si la respuesta obtenida satisface el objetivo.
+\item \textbf{Objetivo.} ¿Qué decisión se tomará al recibir el resultado?
+\item \textbf{Datos.} ¿Qué números, textos o estados se pueden registrar?
+\item \textbf{Reglas.} ¿Qué cálculos y condiciones relacionan esos datos?
+\item \textbf{Procedimiento.} ¿Puede ejecutarse cada paso con la información disponible?
+\item \textbf{Comprobación.} ¿Qué ejemplo permitiría reconocer una respuesta equivocada?
 \end{itemize}
 
-Estas características constituyen una guía práctica de análisis, no una definición matemática exhaustiva de la computabilidad. Un problema puede admitir una formulación computacional y, aun así, resultar demasiado costoso de resolver exactamente con los recursos disponibles. En otros casos, la dificultad consiste en precisar los criterios o conseguir datos adecuados.
+Aun con estas preguntas resueltas, el tiempo y la memoria disponibles pueden limitar la solución. Al planificar horarios, por ejemplo, es fácil comprobar si dos clases se superponen. Enumerar todas las distribuciones posibles de un semestre puede requerir mucho más trabajo.
 
 \subsection{Tipos de problemas que admiten soluciones computacionales}
 
-Los problemas pueden clasificarse de acuerdo con la operación predominante que requiere su solución. La siguiente tabla presenta una clasificación didáctica con ejemplos de diferentes ámbitos. Las categorías no son excluyentes: una misma aplicación puede combinar varias de ellas.
+Una aplicación puede resolver varias tareas de la tabla. El registro de una venta combina el cálculo del importe, la actualización de las existencias y la decisión de reponer un producto.
 
 \input{tablas/05-clasificacion-de-problemas-computacionales-segun-su-finalidad}
 
 \subsection{Ejemplo práctico: control de existencias en una tienda}
 
-Una tienda necesita identificar los productos que deben reponerse. El encargado revisa diariamente las cantidades disponibles y las compara con un nivel mínimo establecido para cada producto. Cuando la cantidad disponible es inferior al mínimo, el producto debe incorporarse a una lista de reposición.
+La tienda acuerda reponer un artículo cuando quedan menos unidades que el mínimo fijado para ese producto. Cada registro contiene el producto, la cantidad disponible y su mínimo. ¿Qué debería ocurrir si quedan diez borradores y el mínimo también es diez?
 
-En lugar de efectuar manualmente esta comparación para todos los productos, se propone una solución computacional que reciba los registros de existencias, compare cada cantidad con su mínimo y genere un listado con los productos que requieren atención.
-
-La entrada contiene el código de cada producto y sus cantidades disponible y mínima.
-
-El programa compara ambas cantidades y devuelve una lista de los productos cuya disponibilidad está por debajo del mínimo. La tabla muestra datos ficticios para comprobar la regla.
+Aplique la regla a los cuatro artículos antes de consultar la última columna.
 
 \input{tablas/06-datos-de-prueba-para-el-control-de-existencias}
 
-El resultado esperado es una lista que contiene cuadernos y reglas. Obsérvese que los borradores no se incluyen, porque la regla establecida exige que la cantidad disponible sea estrictamente inferior al mínimo. Si el encargado quisiera reponer también los productos que tienen exactamente la cantidad mínima, sería necesario modificar la condición. Esta diferencia muestra cómo una pequeña variación en la formulación del problema puede cambiar los resultados del programa.
+La lista incluye cuadernos y reglas. Los diez borradores alcanzan justo el mínimo. Si la tienda decide pedir más al llegar a ese nivel, tendrá que sustituir «menos que» por «menor o igual que». Los borradores permiten distinguir las dos reglas con una sola observación.
 
 \subsection{Alcances y limitaciones de las soluciones computacionales}
 
-Una computadora puede ejecutar operaciones con rapidez, almacenar información y aplicar criterios de manera consistente. No obstante, un sistema basado en reglas depende de la calidad de sus datos y de la corrección de los procedimientos definidos. Por ejemplo, si el inventario registra una cantidad equivocada, la lista de reposición podría ser incorrecta aunque el programa realice correctamente todas las comparaciones.
+Suponga que la tienda entregó dos borradores y aún no registró la venta. En el estante quedan ocho y en el sistema figuran diez. Con los datos del sistema, el programa aplicará bien la regla y dejará fuera un artículo que ya necesita reposición. Corregir la comparación empeoraría el diagnóstico.
 
-Asimismo, existen situaciones en las que no basta con aplicar reglas explícitas. La identificación de objetos en imágenes, por ejemplo, puede requerir modelos que aprendan a partir de datos. Sus resultados no necesariamente son exactos y deben evaluarse antes de emplearlos en decisiones relevantes. Este ejemplo permite distinguir los procedimientos deterministas sencillos, que serán el centro de los primeros capítulos, de otras estrategias computacionales más avanzadas.
+Hay otras maneras de conocer las existencias. Una fotografía del estante podría servir para estimar cuántos artículos hay, aunque dos cajas superpuestas pueden parecer una sola. En ese caso habría que contrastar las estimaciones con recuentos manuales antes de usarlas para emitir pedidos.
 
-Por tanto, antes de decidir que una computadora debe resolver un problema, conviene preguntarse si el objetivo está suficientemente definido, si los datos están disponibles, si el procedimiento es viable y cómo se verificará el resultado. Estas preguntas preparan al estudiante para comprender el pensamiento computacional, tema del siguiente apartado.
+La comprobación tiene, por tanto, dos partes. Primero se contrasta el registro con el estante. Después se comprueba que la decisión corresponde a la cantidad registrada.
 
 \section{Concepto e importancia del pensamiento computacional}
 
-El pensamiento computacional emplea conceptos de la informática para formular problemas y organizar soluciones. \textcite{wing2006} destaca dos recursos para tratar tareas complejas: descomponerlas y elegir una representación que conserve lo relevante. Este capítulo combina esas prácticas con el reconocimiento de patrones y la generalización. La selección de estrategias depende de qué se necesita resolver y cómo se puede comprobar el resultado.
+\textcite{wing2006} vincula el pensamiento computacional con la capacidad de reformular un problema, descomponerlo y elegir qué detalles representar. En la tienda pasamos de «¿qué debo comprar?» a «¿qué artículos están por debajo de su mínimo?». La segunda pregunta delimita una tarea que podemos resolver y comprobar.
 
-La planificación de la lógica constituye una etapa anterior a la codificación. \textcite[pp.~8–10]{farrell2013} explica que el desarrollo de programas exige comprender las necesidades del usuario, determinar el resultado esperado y organizar las operaciones que conducen a dicho resultado. Esta perspectiva ofrece un punto de partida para relacionar el pensamiento computacional con la práctica de la programación.
+Todavía queda por decidir cuántas unidades pedir. Dos tiendas pueden tener ocho borradores y un mínimo de diez, pero una recibe entregas diarias y la otra cada quince días. El mismo aviso de reposición puede dar lugar a pedidos distintos.
 
 \subsection{Componentes del pensamiento computacional}
 
-Para los fines didácticos de este libro, se distinguen cinco estrategias complementarias. No representan una secuencia rígida: durante el análisis es frecuente regresar a una estrategia anterior cuando aparece información nueva o se descubre una condición que no había sido considerada.
+La tabla reúne las cinco estrategias que emplearemos en el libro. A menudo se vuelve sobre una decisión anterior. Si al diseñar el pedido descubrimos que importa el plazo de entrega, tendremos que añadirlo a la representación de los datos.
 
 \input{tablas/07-estrategias-del-pensamiento-computacional}
 
 \subsection{Importancia en la formación académica y profesional}
 
-El pensamiento computacional ayuda a organizar problemas complejos, explicar decisiones y establecer criterios de comprobación. En el ámbito educativo permite estructurar investigaciones, analizar información y construir modelos sencillos. En ingeniería facilita la especificación de procesos y la identificación de restricciones. En administración contribuye a organizar tareas repetitivas y a detectar inconsistencias en registros.
+En un trabajo de campo, dos equipos pueden contar «estudiantes atendidos» de maneras distintas. Si diez estudiantes acuden una vez y dos de ellos regresan, habrá doce atenciones y diez personas. Elegir la unidad de conteo evita que dos informes con datos idénticos parezcan contradecirse.
 
-Su utilidad no implica que todo problema deba automatizarse. Una solución puede ser técnicamente posible y, aun así, resultar inadecuada por su costo, por la falta de datos confiables o por sus consecuencias para las personas. El análisis debe considerar tanto la viabilidad técnica como las necesidades de quienes utilizarán el resultado.
+Para obtener el primer total basta registrar cada visita. Para obtener el segundo se necesita reconocer qué visitas pertenecen a la misma persona. La pregunta del estudio determina qué información resulta imprescindible recoger.
 
 \subsection{Ejemplo: organización de una jornada de estudio}
 
-Un estudiante dispone de 180 minutos para preparar tres asignaturas. Decide reservar 15 minutos de descanso y distribuir los 165 minutos restantes según la dificultad de cada asignatura. Si establece pesos de 3, 2 y 1, puede asignar 82,5; 55 y 27,5 minutos, respectivamente. La solución identifica recursos, restricciones y una regla de distribución. Si el tiempo disponible cambia, la misma regla puede aplicarse con nuevos datos.
+De 180 minutos de estudio se reservan 15 para descansar. Para repartir los 165 restantes entre tres asignaturas, el estudiante les asigna pesos de 3, 2 y 1. En total hay seis partes de 27,5 minutos. A la primera asignatura le corresponden 82,5 minutos, a la segunda 55 y a la tercera 27,5.
 
-Antes de automatizar esta distribución, conviene verificar que los pesos sean positivos, que el descanso no exceda el tiempo total y que el reparto sea compatible con las necesidades reales del estudiante. El ejemplo muestra que razonar computacionalmente incluye formular condiciones y revisar resultados, además de efectuar cálculos.
+Si el horario solo acepta minutos enteros, redondear ambas mitades hacia arriba asignaría 166 minutos. Una regla posible consiste en reservar los minutos enteros y entregar el minuto restante a la asignatura de mayor peso. El reparto queda en 83, 55 y 27 minutos. Sumados los 15 de descanso, se recuperan los 180 disponibles.
 
 \section{Descomposición de problemas en partes más pequeñas}
 
-La descomposición consiste en dividir un problema complejo en subproblemas cuya comprensión y tratamiento resulten más manejables. Cada parte debe tener una finalidad identificable y contribuir al objetivo general. Esta estrategia reduce la cantidad de detalles que deben considerarse simultáneamente y facilita localizar las dificultades que requieren mayor atención.
+Descomponer un problema consiste en distinguir tareas cuyos resultados puedan comprobarse por separado. En el horario, una tarea calcula el tiempo disponible, otra reparte los minutos y una tercera resuelve las fracciones. Si la suma excede el tiempo previsto, podemos revisar cada resultado parcial.
 
-En el diseño de programas, \textcite[pp.~48–50]{farrell2013} relaciona la división de tareas con la modularización, la abstracción y la reutilización. Aunque en este capítulo todavía no se implementan módulos de código, la descomposición permite preparar una estructura que más adelante podrá traducirse en componentes de un programa.
+Al programar, esta división ayuda a definir módulos con responsabilidades y datos de entrada propios \parencite[pp.~48–51]{farrell2013}. Para empezar basta describir qué recibe cada tarea y qué entrega a la siguiente.
 
 \subsection{Procedimiento de descomposición}
 
@@ -165,13 +161,13 @@ Las partes no son necesariamente independientes. El registro del préstamo requi
 
 \subsection{Criterios de una buena descomposición}
 
-Una división adecuada asigna a cada parte una responsabilidad clara, evita duplicar tareas y permite verificar resultados parciales. Una división demasiado extensa puede ocultar dificultades; una información excesivamente detallada puede generar complejidad innecesaria. El nivel de detalle debe corresponder al propósito del análisis y a la experiencia de quienes participan en él.
+Una comprobación útil consiste en cambiar una regla. Si la biblioteca amplía el plazo de préstamo, ¿qué tareas deben conocer la nueva fecha de devolución? Si varias partes calculan la fecha por su cuenta, pueden acabar dando plazos distintos para el mismo ejemplar.
 
 \section{Reconocimiento de patrones y semejanzas}
 
-El reconocimiento de patrones consiste en identificar regularidades, relaciones o estructuras semejantes entre situaciones. En la resolución de problemas, permite aprovechar conocimientos previos y evitar diseñar desde el inicio procedimientos que ya se han aplicado con éxito en circunstancias equivalentes.
+Reconocer un patrón consiste en identificar una relación que se repite aunque cambien los datos. En la compra de cuadernos multiplicamos unidades por precio y en el horario multiplicamos partes por minutos. La operación coincide, pero una respuesta se expresa en soles y la otra en tiempo.
 
-Un patrón no siempre es una repetición exacta. Dos problemas pueden utilizar datos diferentes y compartir una misma estructura lógica. Por ejemplo, calcular el total de una compra y calcular el costo de materiales de un proyecto requieren multiplicar cantidades por precios unitarios y sumar los importes obtenidos.
+El patrón también puede estar en una decisión. Contar asistencias y contar artículos por reponer requiere examinar cada registro y aumentar un contador cuando se cumple una condición.
 
 \Needspace{11\baselineskip}
 \subsection{Patrones frecuentes en problemas computacionales}
@@ -182,7 +178,7 @@ Un patrón no siempre es una repetición exacta. Dos problemas pueden utilizar d
 
 Un docente registra cinco sesiones con los estados presente, ausente, presente, presente y ausente. Para obtener la cantidad de asistencias, se reconoce una operación que debe repetirse para cada registro: examinar el estado e incrementar el conteo cuando corresponda. El resultado es tres asistencias de cinco sesiones, equivalente al 60 \% si todas las sesiones tienen el mismo valor.
 
-La misma estructura permite contar entregas de tareas o productos defectuosos, siempre que se cambie el criterio de selección. Sin embargo, si una sesión justificada debe excluirse del denominador, la regla de cálculo ya no es idéntica. Reconocer semejanzas exige también identificar diferencias que afectan la solución.
+Si una de las dos ausencias se justifica y se excluye del cómputo, quedan tres asistencias en cuatro sesiones computables. La tasa sube al 75\,\% sin que el estudiante haya asistido a una clase más. La modificación afecta al denominador.
 
 \subsection{Patrones y evidencia}
 
@@ -190,9 +186,9 @@ En problemas basados en datos, una regularidad observada puede orientar una hip�
 
 \section{Abstracción e identificación de información relevante}
 
-La abstracción permite representar un problema conservando las características que son necesarias para alcanzar un objetivo y dejando de lado detalles que no afectan la solución. \textcite[p.~49]{farrell2013} presenta la abstracción como un recurso que facilita comprender tareas complejas al concentrarse en sus propiedades esenciales.
+Al abstraer elegimos qué propiedades conservar para responder una pregunta \parencite{wing2006}. Para saber cuántos ejemplares quedan libres en una biblioteca basta conocer la disponibilidad de cada uno. Si además queremos localizar un ejemplar, necesitamos su ubicación.
 
-La relevancia de un dato depende del propósito. Un dato puede ser indispensable en una aplicación y prescindible en otra. Por tanto, abstraer no significa eliminar información arbitrariamente, sino justificar qué datos se conservan, qué relaciones se representan y qué detalles se omiten.
+Una forma de evaluar esa selección es cambiar un dato y observar si debería cambiar la respuesta. El ejemplo de transporte permite ensayar este criterio.
 
 \subsection{Ejemplo: cálculo de una tarifa de transporte}
 
@@ -204,9 +200,9 @@ Con una distancia de 6 km, el importe del ejemplo es S/ 4 + S/ 1,50 × 6 = S/ 13
 
 \subsection{Niveles de abstracción}
 
-En un nivel conceptual se describen objetivos y entidades; en un nivel lógico se identifican datos, relaciones y reglas; en un nivel de implementación se establecen instrucciones y estructuras concretas. En el presente capítulo se trabaja principalmente en los dos primeros niveles. Esta separación permite discutir el problema sin depender todavía de la sintaxis de un lenguaje.
+En el nivel conceptual queremos conocer el importe del viaje. En el nivel lógico establecemos que el importe combina un cargo fijo y otro proporcional a la distancia. En la implementación decidimos si la distancia se registrará en metros enteros o en kilómetros con decimales.
 
-Una abstracción insuficiente conserva detalles que dificultan comprender el problema. Una abstracción excesiva elimina condiciones necesarias y puede generar resultados incorrectos. Para evaluar una representación, debe comprobarse si permite responder las preguntas planteadas sin introducir supuestos injustificados.
+Para un recorrido de 6,5 km, guardar solo 6 km reduciría el cobro en S/ 0,75. La pérdida de precisión revela que el modelo debe conservar las fracciones de kilómetro o definir una regla de redondeo.
 
 \section{Generalización de soluciones para diferentes situaciones}
 
@@ -228,7 +224,7 @@ Para comprobar una generalización conviene ensayar casos diferentes: cantidades
 
 \section{Formulación de problemas computacionales: objetivos, entradas, procesos y salidas}
 
-Formular un problema computacional significa expresar de manera clara y verificable una necesidad que se desea atender mediante un procedimiento computacional. Una formulación adecuada establece qué debe conseguirse, qué datos se utilizarán, qué transformaciones se realizarán y cómo se reconocerá un resultado satisfactorio.
+Una buena formulación permite que otra persona calcule el resultado esperado con lápiz y papel. Si dos personas interpretan las mismas instrucciones de modo distinto, conviene localizar la palabra o la condición que dio lugar a la diferencia.
 
 \textcite[pp.~8–10]{farrell2013} señala que, al planificar un programa, es útil comenzar por determinar la salida deseada y, a partir de ella, establecer las entradas y el procesamiento necesarios. Este enfoque evita recopilar datos sin una finalidad definida y facilita la planificación de la lógica.
 
@@ -247,7 +243,7 @@ La formulación también debe indicar qué ocurre si una nota falta o está fuer
 
 \subsection{Comprobación preliminar de la formulación}
 
-Antes de diseñar el algoritmo conviene revisar que los objetivos no sean ambiguos, que las entradas estén disponibles, que las reglas sean consistentes y que las salidas puedan verificarse mediante ejemplos. Una especificación que dice únicamente «calcular notas» es insuficiente: debe indicar la escala, los pesos, la condición de aprobación y el tratamiento de los datos inválidos.
+Para averiguar si alguien aplicó los pesos correctos, conviene elegir notas diferentes. La media simple de 14, 12 y 16 es 14. Con los pesos acordados, el cálculo da \(4{,}2+3{,}6+6{,}4=14{,}2\). En cambio, tres notas iguales a 11 permiten comprobar el límite de aprobación, pero ocultan cualquier intercambio de pesos.
 
 \input{tablas/14-casos-de-comprobacion-del-promedio-ponderado}
 
@@ -264,24 +260,27 @@ Un aula dispone de S/ 100,00 para adquirir materiales destinados a una exposici�
 \subsection{Aplicación de las estrategias del capítulo}
 
 \begin{itemize}
-\item Descomposición: separar el registro de materiales, la validación, el cálculo de subtotales, la suma y la comparación con el presupuesto.
-\item Reconocimiento de patrones: observar que cada subtotal resulta de multiplicar la cantidad por el precio unitario.
-\item Abstracción: conservar nombre, cantidad, precio y presupuesto; omitir características que no afectan el costo, como el color de los materiales.
-\item Generalización: permitir una lista de cualquier longitud y un presupuesto variable, bajo las mismas reglas.
-\item Formulación: definir las entradas, las operaciones, el saldo y el mensaje que informa si la compra es viable.
+\item \textbf{Descomposición.} Separar el registro de materiales, la validación, el cálculo de subtotales, la suma y la comparación con el presupuesto.
+\item \textbf{Reconocimiento de patrones.} Observar que cada subtotal resulta de multiplicar la cantidad por el precio unitario.
+\item \textbf{Abstracción.} Conservar nombre, cantidad, precio y presupuesto. Omitir características que no afectan el costo, como el color de los materiales.
+\item \textbf{Generalización.} Permitir una lista de cualquier longitud y un presupuesto variable, bajo las mismas reglas.
+\item \textbf{Diseño algorítmico.} Validar cada registro antes de acumular su subtotal y calcular el saldo al completar la lista.
 \end{itemize}
 
 El total es S/ 46,50 y el saldo es S/ 53,50. Una compra es viable cuando el saldo es cero o positivo. Si el saldo es negativo, su magnitud indica cuánto dinero falta. Un dato inválido genera un mensaje de error antes de emitir un resultado de compra.
 
 \input{tablas/16-comprobacion-de-situaciones-alternativas}
 
-El caso integra los contenidos del capítulo sin exigir conocimientos de programación. El producto de esta etapa es una especificación que puede servir como base para diseñar un algoritmo en el capítulo siguiente.
+\begin{resultados}[Una decisión para el aula]
+Con S/ 46,50 se pueden comprar los tres tipos de materiales. Si se dispone de S/ 46,49, falta un céntimo. Para decidir qué retirar de la lista, el grupo debe indicar qué materiales son indispensables. La regla de presupuesto solo determina si alcanza el dinero.
+\end{resultados}
 
+\Needspace{10\baselineskip}
 \SeccionLibro{Cierre del capítulo}
 
 \subsection{Resumen}
 
-La resolución de problemas comienza con la comprensión de una necesidad y la definición de un resultado esperado. El pensamiento computacional aporta estrategias para organizar este proceso. La descomposición divide tareas complejas; el reconocimiento de patrones identifica estructuras comunes; la abstracción selecciona información relevante; y la generalización facilita reutilizar procedimientos. Finalmente, la formulación computacional integra objetivos, entradas, procesos, salidas, restricciones y criterios de aceptación. Estas actividades preparan el diseño de soluciones algorítmicas y reducen la posibilidad de implementar programas que no respondan a las necesidades del usuario.
+En la tienda, llegar al mínimo deja el artículo fuera del pedido. En el aula, alcanzar el presupuesto permite la compra. En ambos casos el cálculo es sencillo. Lo que exige atención es traducir las palabras del responsable en una comparación y elegir un ejemplo que permita comprobarla.
 
 \Needspace{11\baselineskip}
 \subsection{Términos clave}
@@ -296,11 +295,11 @@ La resolución de problemas comienza con la comprensión de una necesidad y la d
 \item ¿Por qué el pensamiento computacional no se limita al uso de computadoras?
 \item ¿Cómo contribuye la descomposición a comprender un problema complejo?
 \item ¿Qué diferencia existe entre reconocer un patrón y generalizar una solución?
-\item ¿Por qué un dato puede ser relevante para un problema e irrelevante para otro?
+\item ¿Qué pregunta sobre un viaje haría relevante la hora de salida?
 \item ¿Qué riesgos presenta una abstracción excesiva?
 \item ¿Por qué resulta útil comenzar la formulación por el resultado esperado?
 \item ¿Qué función cumplen las restricciones y los criterios de aceptación?
-\item ¿Cómo se puede comprobar una formulación antes de implementar un programa?
+\item Si dos alumnos obtienen 14 y 14,2 con las mismas tres notas, ¿qué parte de la formulación revisaría primero?
 \end{enumerate}
 
 \subsection{Ejercicios de análisis y abstracción}

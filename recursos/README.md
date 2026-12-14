@@ -33,6 +33,6 @@ python3 presupuesto.py
 python3 -m unittest -v
 ```
 
-Con los materiales de ejemplo, el costo total es S/ 46,50 y el saldo es S/ 53,50. El programa escribe los importes con punto decimal. Las pruebas cubren el caso habitual, el presupuesto exacto e insuficiente, una lista vacía, entradas inválidas, un precio de cero y el formato monetario.
+Con los materiales de ejemplo, el costo total es S/ 46,50 y el saldo es S/ 53,50. El programa escribe los importes con punto decimal. Las 14 pruebas cubren los casos de la matriz del capítulo 4. Incluyen los presupuestos de 4649, 4650 y 4651 céntimos y el cambio del precio unitario de la cartulina de 300 a 301 céntimos.
 
 Tanto el ejemplo del capítulo 3 como el proyecto del capítulo 4 aceptan el presupuesto en céntimos y un iterable de ternas con nombre, cantidad y precio unitario en céntimos. `evaluar_compra(presupuesto, materiales)` devuelve `(total, saldo, viable)`, por ejemplo `(4650, 5350, True)`.

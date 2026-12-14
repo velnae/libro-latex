@@ -11,6 +11,7 @@
   ItalicFont=lmsans10-oblique.otf,
   BoldItalicFont=lmsans10-boldoblique.otf
 ]
+\defaultfontfeatures{}
 \setmonofont{lmmono10-regular.otf}[
   BoldFont=lmmonolt10-bold.otf,
   ItalicFont=lmmono10-italic.otf,
@@ -95,7 +96,7 @@
   borderline west={1.1pt}{0pt}{Verde}, left=3.6mm, right=3.6mm, top=2.0mm,
   bottom=2.0mm, before skip=.9em, after skip=.9em,
   title={#1}, fonttitle=\sffamily\bfseries\small, coltitle=Verde,
-  colbacktitle=Suave, toptitle=2mm, bottomtitle=0mm
+  before upper={\raggedright}, colbacktitle=Suave, toptitle=2mm, bottomtitle=0mm
 }
 
 % Cuadros, figuras y referencias
@@ -207,7 +208,7 @@
 \newcounter{ejemplo}[chapter]
 \renewcommand{\theejemplo}{\thechapter.\arabic{ejemplo}}
 \newcommand{\Ejemplo}[1]{%
-  \refstepcounter{ejemplo}\subsection*{Ejemplo \theejemplo. #1}}
+  \par\Needspace{14\baselineskip}\refstepcounter{ejemplo}\subsection*{Ejemplo \theejemplo. #1}}
 
 \usepackage{csquotes}
 \usepackage[backend=biber,style=apa]{biblatex}

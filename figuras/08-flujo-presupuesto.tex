@@ -24,16 +24,16 @@
   \draw[diagrama flecha] (ciclo.east) -- node[diagrama rama,above] {No} (saldo.west);
   \draw[diagrama flecha] (producto) -- (validarprod);
   \draw[diagrama flecha] (validarprod.west) -- node[diagrama rama,above] {Sí}
-    (-3.65,-8.28) |- (error.east);
+    (-2.98,-8.28) |- (error.east);
   \draw[diagrama flecha] (validarprod.south) -- node[diagrama rama,right] {No} (acumular.north);
-  \draw[diagrama flecha] (acumular.east) -- (1.94,-9.74)
-    -- (1.94,-6.06) -- (1.0,-6.06)
+  \draw[diagrama flecha] (acumular.east) -- (2.12,-9.74)
+    -- (2.12,-6.06) -- (1.0,-6.06)
     -- (ciclo.south east);
   \draw[diagrama flecha] (saldo) -- (decision);
   \draw[diagrama flecha] (decision.south west) -- node[diagrama rama,left] {Sí} (viable.north);
   \draw[diagrama flecha] (decision.south east) -- node[diagrama rama,right] {No} (noviable.north);
-  \draw[diagrama flecha] (viable.south) |- (salida.west);
-  \draw[diagrama flecha] (noviable.south) |- (salida.east);
+  \draw[diagrama flecha] (viable.south) -- ++(0,-.29) -| ([xshift=-7mm]salida.north);
+  \draw[diagrama flecha] (noviable.south) -- ++(0,-.29) -| ([xshift=7mm]salida.north);
   \draw[diagrama flecha] (salida) -- (fin);
   \draw[diagrama flecha] (error.south) |- (fin.west);
 \end{tikzpicture}

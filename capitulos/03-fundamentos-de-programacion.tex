@@ -4,7 +4,7 @@
 \label{cap:03-fundamentos-de-programacion}
 \chaptermark{Fundamentos de programación}
 
-Los capítulos anteriores establecieron las bases para comprender un problema y diseñar su solución. En este capítulo se transforma ese diseño en instrucciones ejecutables. Se utiliza Python 3 como lenguaje de aprendizaje, manteniendo el vínculo entre el modelo de entrada, procesamiento y salida, el algoritmo y su implementación. El objetivo no es memorizar instrucciones aisladas, sino comprender cómo se combinan para construir una solución coherente.
+Una hoja de cálculo puede mostrar 46,50, un recibo puede indicar S/ 46,50 y una función de Python puede devolver el entero \Codigo{4650}. Los tres representan el mismo importe si se conoce la unidad de cada uno. Al pasar del algoritmo al programa hay que decidir qué valores se guardan, cómo se transforman y qué verá quien use el resultado.
 
 \begin{resultados}
   \begin{itemize}
@@ -16,9 +16,9 @@ Los capítulos anteriores establecieron las bases para comprender un problema y 
 
 \section{De los algoritmos a los programas: estructura y organización del código}
 
-Un algoritmo describe un procedimiento de solución con independencia de un lenguaje específico. Un programa expresa dicho procedimiento mediante instrucciones que pueden ser interpretadas o ejecutadas por un sistema computacional. La implementación exige respetar la sintaxis del lenguaje y conservar el significado de las operaciones definidas durante el diseño. \textcite[caps.~2 y 3]{farrell2013} relaciona la calidad de un programa con la claridad de sus instrucciones, la modularización y el empleo de estructuras de control.
+Al llevar un diseño a Python 3, conviene conservar a la vista una entrada de prueba y su resultado esperado. Así se puede comprobar cada parte a medida que se escribe. En los ejemplos, la sangría delimita los bloques y el signo \Codigo{\#} introduce un comentario fuera de una cadena de texto \parencite{python312tutorial}.
 
-En Python, la sangría delimita los bloques y \Codigo{\#} introduce un comentario \parencite{python312tutorial}. Organice los primeros programas en tres pasos: adquisición de datos, cálculo y presentación de resultados. \textcite{sorva2013} recomienda hacer explícito qué sucede al ejecutar el código. Para practicarlo, anote el valor de cada variable tras su asignación y anticipe qué mostrará la última línea.
+\textcite{sorva2013} propone enseñar de forma explícita cómo se ejecutan las instrucciones. En el primer ejemplo, cubra con una hoja las líneas que aún no ha recorrido. Al descubrir una asignación, anote el nombre y su nuevo valor. Antes de leer la salida, diga qué espera ver.
 
 \Ejemplo{Del modelo EPS al código}
 
@@ -30,29 +30,39 @@ Se desea calcular el área de un rectángulo de base 8 y altura 3, ambas en cent
 
 \input{tablas/33-correspondencia-entre-diseno-e-implementacion}
 
-Cambie la base de 8 a 10, anticipe el área y compare el resultado al volver a ejecutar el ejemplo.
+\begin{resultados}[Del rectángulo al costo de una lámina]
+Esta actividad adapta la secuencia PRIMM de \textcite{sentance2019}.
+\begin{enumerate}
+\item \textbf{Prediga} el área si la base cambia a 10 cm.
+\item \textbf{Ejecute} el programa con ese dato y compare la salida con su cálculo.
+\item \textbf{Investigue} qué ocurre si vuelve a asignar 8 a la base después de calcular el área y antes de imprimirla.
+\item \textbf{Modifique} el programa original para que muestre también el perímetro.
+\item \textbf{Cree} un programa que calcule el costo de una lámina rectangular a dos céntimos por centímetro cuadrado.
+\end{enumerate}
+Con base de 10 cm y altura de 3 cm, el área es de 30 cm², el perímetro de 26 cm y el costo de 60 céntimos. Cambiar la base después de la multiplicación deja el área calculada en 30 cm² hasta que se repita la operación.
+\end{resultados}
 
 \section{Variables, constantes y tipos de datos}
 
-Una variable es un nombre asociado a un valor durante la ejecución. En Python, la asignación vincula un nombre a un objeto sin exigir una declaración previa del tipo. Una constante representa un dato que debe conservar su valor durante el cálculo. PEP~8 recomienda escribir su nombre en mayúsculas como convención de lectura \parencite{pep8}. \textcite[cap.~2]{farrell2013} distingue los valores literales, las variables y las constantes nombradas como elementos del diseño de programas.
+Al ejecutar \Codigo{cantidad = 3}, Python asocia el nombre \Codigo{cantidad} con el entero 3. El 3 escrito en el programa es un \emph{literal}. El nombre puede recibir otro valor más adelante. Para señalar que un valor debe permanecer fijo usamos mayúsculas, como recomienda PEP~8 \parencite{pep8}. Esta convención comunica la intención a quien lee el programa. Python permite reasignar el nombre.
 
 \input{tablas/34-tipos-de-datos-basicos-en-python}
 
 \Ejemplo{Datos de un pedido}
 
-Las cantidades son enteras; el nombre del producto es texto y el estado de disponibilidad es lógico. Para el dinero se emplean céntimos enteros, evitando errores de representación binaria de decimales.
+Un cuaderno cuesta S/ 4,50. Al registrar el precio como 450 céntimos, tres unidades suman 1350 céntimos. El nombre del producto es texto y la disponibilidad es un valor lógico.
 
 \Python{ejemplos/03-02-datos-pedido.py}
 
 \textbf{Resultado esperado.} Cuaderno 1350 \Codigo{True}.
 
-Los identificadores no pueden comenzar por un dígito ni contener espacios. Se recomienda snake\_case, por ejemplo cantidad\_total. Los nombres distinguen mayúsculas y minúsculas. La función type() permite examinar el tipo de un valor, mientras \Codigo{int}(), \Codigo{float}() y \Codigo{str}() convierten valores compatibles. No todos los textos representan números: \Codigo{int}("tres") genera una excepción \Codigo{ValueError}.
+Los nombres distinguen mayúsculas de minúsculas y deben escribirse sin espacios ni dígitos iniciales. Para separar palabras puede usar guiones bajos, como en \Codigo{cantidad\_total}. La función \Codigo{type()} permite examinar el tipo de un valor. Por ejemplo, \Codigo{int("003")} da 3 y \Codigo{int("tres")} genera \Codigo{ValueError}. Si «003» identifica a un estudiante, conservar los ceros puede ser imprescindible.
 
-Buena práctica. No confunda una representación textual con un valor numérico. El código de estudiante "00123" debe conservarse como texto si sus ceros iniciales son significativos.
+\textbf{¿Por qué usar céntimos?} Muchas fracciones decimales tienen una representación binaria aproximada \parencite[cap.~15]{python312tutorial}. En una sesión de Python, pruebe \Codigo{0.1 + 0.2 == 0.3}. La respuesta es \Codigo{False}. En cambio, \Codigo{10 + 20 == 30} da \Codigo{True}. Para importes con dos decimales, los céntimos enteros permiten comparar exactamente el costo y el presupuesto.
 
 \section{Operadores, expresiones y evaluación de resultados}
 
-Una expresión combina valores, nombres y operadores para producir un resultado. Los operadores aritméticos permiten calcular; los relacionales comparan valores y producen resultados booleanos; los lógicos combinan condiciones. La asignación = no equivale a la comparación ==. Las operaciones deben corresponder a las reglas del problema, no únicamente a las posibilidades del lenguaje.
+Una expresión produce un valor. En \Codigo{total = cantidad * precio}, Python evalúa la multiplicación y asigna el resultado a \Codigo{total}. En \Codigo{total == presupuesto}, compara dos valores y devuelve \Codigo{True} o \Codigo{False}. ¿Qué valor conserva \Codigo{total} después de la comparación?
 
 \input{tablas/35-operadores-de-uso-frecuente}
 
@@ -60,7 +70,7 @@ La precedencia determina qué operación se realiza primero. En expresiones usua
 
 \Ejemplo{Promedio ponderado}
 
-Tres evaluaciones tienen pesos de 20 \%, 30 \% y 50 \%. Se calcula el promedio sin redondearlo antes de decidir la aprobación. El umbral 11 es únicamente una regla ficticia del ejercicio.
+Recuperemos las notas 14, 12 y 16 del primer capítulo. Ahora la primera evaluación pesa un 20\,\%, la segunda un 30\,\% y la última un 50\,\%. Al trasladar diez puntos porcentuales de la nota 14 a la nota 16, el promedio debe aumentar en \(0{,}10\times(16-14)=0{,}2\). Se mantiene el umbral de aprobación de 11.
 
 \Python{ejemplos/03-03-promedio.py}
 
@@ -70,7 +80,7 @@ En Python, \Codigo{and} y \Codigo{or} aplican evaluación de cortocircuito. Si u
 
 \section{Entrada y salida de información}
 
-La entrada permite obtener datos del usuario o de otras fuentes. La salida comunica resultados, mensajes de error o estados del proceso. En una aplicación de consola, \Codigo{input()} recibe una línea de texto y \Codigo{print()} presenta información. Por tanto, la conversión de tipos es necesaria antes de realizar cálculos con una entrada numérica. Un mensaje de solicitud debe indicar qué dato se espera y en qué unidad.
+Si alguien escribe 135 al responder a \Codigo{input()}, el programa recibe el texto \Codigo{"135"}. Para dividirlo entre 60 hay que convertirlo primero en un número. En la salida, \Codigo{print()} permite acompañar el resultado de una etiqueta y una unidad.
 
 \Ejemplo{Conversión de minutos}
 
@@ -80,11 +90,11 @@ Se solicita una cantidad entera de minutos no negativa y se convierte a horas y 
 
 \textbf{Resultado esperado.} Si se ingresa 135: 2 h y 15 min.
 
-La instrucción \Codigo{try} permite intentar una operación que podría fallar y \Codigo{except} \Codigo{ValueError} gestiona este tipo particular de error. Se estudiará la depuración con mayor detalle en el \RefCapitulo{cap:04-pruebas-y-mejora}. La cadena formateada \Codigo{f"\{valor:.2f\}"} muestra dos cifras decimales, pero no altera el valor almacenado. Diseñar salidas claras es parte de la solución: un número sin etiqueta ni unidad puede ser interpretado incorrectamente.
+Pruebe también con \Codigo{-5} y con \Codigo{dos}. El primero se convierte en entero y llega a la comparación con cero. El segundo provoca una excepción durante la conversión. El bloque \Codigo{except ValueError} la captura y permite dar una explicación distinta en cada caso.
 
 \section{Estructuras secuenciales: ejecución ordenada de instrucciones}
 
-Una secuencia ejecuta instrucciones una después de otra en el orden establecido. Se utiliza cuando todas las operaciones del proceso deben realizarse sin elegir entre alternativas ni repetir pasos. \textcite[cap.~3]{farrell2013} presenta la secuencia, la selección y la repetición como estructuras básicas de la programación estructurada. La dependencia entre operaciones determina el orden correcto de la secuencia.
+Una secuencia respeta las dependencias entre instrucciones. En un recibo de electricidad, la lectura inicial y la final pueden anotarse en cualquier orden. El importe, en cambio, depende del consumo calculado a partir de ambas.
 
 \Ejemplo{Consumo eléctrico}
 
@@ -96,11 +106,11 @@ Se estima un importe ficticio a partir de dos lecturas de un medidor en kWh y un
 
 \input{tablas/36-seguimiento-de-la-secuencia}
 
-El cálculo de importe depende de consumo; invertir estas instrucciones podría utilizar un nombre todavía no definido. Una secuencia no puede resolver por sí sola la condición de una lectura final menor que la inicial: para ello se requiere una decisión.
+Con ambas lecturas iguales el consumo sería cero. Si la lectura final es menor que la inicial, el cálculo produciría un importe negativo. Para investigar el motivo de esa lectura conviene interrumpir el cálculo y solicitar una revisión de los datos.
 
 \section{Estructuras selectivas: decisiones y condiciones lógicas}
 
-Una estructura selectiva determina qué instrucciones ejecutar según el resultado de una condición. La forma simple \Codigo{if} ejecuta un bloque si la condición es verdadera. La forma \Codigo{if–else} dispone de dos alternativas, y la forma \Codigo{if–elif–else} evalúa alternativas ordenadas, ejecutando únicamente la primera condición verdadera o el bloque final. \textcite[cap.~4]{farrell2013} desarrolla la relación entre expresiones booleanas, operadores relacionales y selección.
+En una cadena de condiciones, Python evalúa primero \Codigo{if} y después las cláusulas \Codigo{elif} en orden. Al encontrar una condición verdadera, ejecuta su bloque y omite las alternativas restantes. Si todas fallan, se ejecuta \Codigo{else} cuando está presente \parencite[sección~4.1]{python312tutorial}.
 
 \Ejemplo{Clasificación de existencias}
 
@@ -112,17 +122,17 @@ Una tienda considera agotado un artículo con cero unidades, bajo stock de una a
 
 \input{tablas/37-pruebas-de-limites-de-la-seleccion}
 
-El orden de las condiciones importa: si se comprobara stock <= 5 antes de descartar los valores negativos y el cero, estos podrían clasificarse erróneamente como stock bajo. Cuando varias reglas deben aplicarse independientemente, se utilizan instrucciones \Codigo{if} separadas en lugar de \Codigo{elif}. Las condiciones compuestas permiten expresar rangos con \Codigo{and}, alternativas con \Codigo{or} y negaciones con \Codigo{not}.
+Cuando se llega a \Codigo{stock <= 5}, los valores negativos y el cero ya han tomado otra rama. Por eso esa comparación identifica las cantidades de 1 a 5. Si se colocara al principio, también clasificaría como existencias bajas un inventario de \ensuremath{-}2 unidades.
 
-Error frecuente. Escribir \Codigo{if} nota >= 0 \Codigo{and} <= 20 no es válido. Use 0 <= nota <= 20 o nota >= 0 \Codigo{and} nota <= 20.
+Utilice instrucciones \Codigo{if} independientes cuando puedan cumplirse varias reglas a la vez. Un producto puede necesitar reposición y estar próximo a vencer. En ese caso, los dos avisos son pertinentes.
 
 \section{Estructuras repetitivas: ciclos, contadores y acumuladores}
 
-Un ciclo repite un bloque de instrucciones. El ciclo \Codigo{for} de Python recorre los elementos de un iterable, como una lista o un rango; \Codigo{while} repite mientras una condición sea verdadera. Un contador registra cuántas veces ocurre un evento, mientras un acumulador integra valores sucesivos, por ejemplo una suma. \textcite[cap.~5]{farrell2013} analiza el control de ciclos y la acumulación de totales, así como errores de inicialización y actualización.
+En el registro de gastos necesitamos dos respuestas. ¿Cuánto se gastó en total? ¿Cuántos pagos superaron los diez soles? Un \emph{acumulador} guarda la suma en céntimos y un \emph{contador} guarda la cantidad de pagos que cumplen la condición. El ciclo \Codigo{for} recorre los gastos una sola vez para obtener ambas respuestas.
 
 \Ejemplo{Registro de gastos}
 
-Se dispone de cuatro gastos en céntimos. Se calcula su total y se cuenta cuántos superan diez soles.
+Antes de ejecutar el ejemplo, añada mentalmente un quinto pago de S/ 10,00. ¿Cambiarán las dos respuestas o solo una?
 
 \Python{ejemplos/03-07-registro-gastos.py}
 
@@ -132,35 +142,37 @@ Se dispone de cuatro gastos en céntimos. Se calcula su total y se cuenta cuánt
 
 \Ejemplo{Repetición condicionada}
 
-Se muestra una cuenta regresiva. El valor de control disminuye en cada iteración y alcanza la condición de salida.
+El ciclo \Codigo{while} repite un bloque mientras su condición sea verdadera. Aquí cada vuelta resta una unidad a la cantidad pendiente. Con el valor inicial 3, la cuarta evaluación detiene el ciclo.
 
 \Python{ejemplos/03-08-repeticion.py}
 
 \textbf{Resultado esperado.} 3, 2, 1 y Fin (en líneas independientes).
 
-\Codigo{range}(1, 4) genera 1, 2 y 3: su límite superior es excluyente. En \Codigo{while} debe comprobarse que exista una condición de salida alcanzable. Un ciclo puede ejecutar cero veces si la condición inicial es falsa. La instrucción \Codigo{break} permite finalizar anticipadamente y continue pasa a la siguiente iteración; conviene utilizarlas cuando mantienen clara la lógica del proceso.
+Al añadir 1000 céntimos a la lista del ejemplo anterior, el total sube a S/ 50,00 y el contador permanece en 2. Para incluir los pagos de diez soles exactos habría que escribir \Codigo{gasto >= 1000}.
+
+Al recorrer \Codigo{range(1, 4)} se obtienen 1, 2 y 3. El límite superior queda excluido. Dentro de un ciclo, \Codigo{break} termina el recorrido y \Codigo{continue} pasa a la siguiente iteración \parencite[secciones~4.3–4.4]{python312tutorial}.
 
 \section{Modularización de soluciones mediante funciones y procedimientos}
 
-Modularizar significa dividir la implementación en unidades con responsabilidades definidas. Una función recibe argumentos, realiza una tarea y puede devolver un resultado mediante \Codigo{return}. En Python no existe una construcción separada denominada procedimiento: una función que se utiliza principalmente por sus efectos y no devuelve explícitamente un valor retorna \Codigo{None}. \textcite[cap.~2]{farrell2013} destaca la abstracción y la reutilización como ventajas de la modularización.
+El precio de un pedido puede aparecer en pantalla, guardarse o sumarse a otras compras. Si la misma función multiplica e imprime, ¿cómo se aprovechará el importe en un cálculo posterior? Separar responsabilidades permite reutilizar el cálculo en los tres escenarios \parencite[cap.~2]{farrell2013}.
 
 \Ejemplo{Funciones para calcular un pedido}
 
-El cálculo se separa de la presentación. La función subtotal puede utilizarse en diferentes pedidos sin repetir la operación.
+La función \Codigo{subtotal} entrega un número mediante \Codigo{return}. Otra función, \Codigo{mostrar\_importe}, se usa como procedimiento para imprimir el resultado. Al llegar al final sin un retorno explícito, devuelve \Codigo{None}.
 
 \Python[lastline=8]{ejemplos/03-09-funciones.py}
 
 \textbf{Resultado esperado.} Importe: S/ 14.00.
 
-Los parámetros son los nombres definidos en la firma de una función; los argumentos son los valores proporcionados al invocarla. Las variables creadas dentro de una función son normalmente locales. Return permite que el resultado se utilice en otros cálculos; \Codigo{print} solo lo presenta. La interfaz de una función debe indicar qué datos admite y qué resultado devuelve. Evitar dependencias innecesarias de variables globales facilita las pruebas.
+En la definición de \Codigo{subtotal}, los parámetros se llaman \Codigo{cantidad} y \Codigo{precio\_centimos}. En la llamada, sus argumentos son 4 y 350. La variable \Codigo{total} recibe el valor 1400. Si se sustituyera \Codigo{return} por \Codigo{print}, se vería 1400 en pantalla, pero \Codigo{total} quedaría asociado a \Codigo{None}.
 
 \Python[firstline=11]{ejemplos/03-09-funciones.py}
 
-Estas comprobaciones expresan resultados esperados para la función anterior. Si una igualdad es falsa, \Codigo{assert} produce \Codigo{AssertionError} en la ejecución normal. No sustituye la validación de datos de usuario; sirve aquí como introducción a pruebas de unidades pequeñas.
+Estas aserciones comprueban la multiplicación. Con cero unidades, la operación da cero. En el proyecto de materiales se exige una cantidad positiva, de modo que habrá que validar el registro antes de llamar al cálculo. La regla de admisión y la fórmula responden a preguntas distintas.
 
 \section{Organización y manipulación básica de colecciones de datos}
 
-Una colección agrupa varios valores. Permite representar conjuntos de registros, recorrerlos y efectuar cálculos sin crear una variable independiente para cada dato. La elección de la colección depende de las operaciones necesarias: conservar orden, acceder por posición, asociar claves o evitar duplicados. En Python existen listas, tuplas, diccionarios y conjuntos; sus propiedades deben distinguirse antes de elegir una estructura.
+Una lista conserva el orden de las calificaciones. Una tupla puede agrupar el nombre, la cantidad y el precio de un material. Un diccionario asocia cada código con sus existencias y un conjunto permite contar códigos distintos. Conviene elegir la colección según la operación que se realizará con mayor frecuencia \parencite[cap.~5]{python312tutorial}.
 
 \input{tablas/39-colecciones-basicas}
 
@@ -174,13 +186,13 @@ Se incorpora una calificación y se calcula el promedio si la lista contiene ele
 
 \Ejemplo{Diccionario de inventario}
 
-Se actualiza la cantidad de un artículo por su código y se recorren las parejas de clave y valor. La función get permite establecer un valor por defecto si una clave no existe.
+El diccionario permite consultar directamente el código de un producto. Aquí se modifica A01, se incorpora A03 y se solicita A04 con el valor predeterminado 0.
 
 \Python{ejemplos/03-11-diccionario.py}
 
 \textbf{Resultado esperado.} A01 10; A02 3; A03 5; 0 (en líneas independientes).
 
-Modificar una colección mientras se recorre puede provocar errores o resultados inesperados. Cuando se necesita filtrar elementos, suele resultar más claro construir una nueva lista. Las colecciones vacías requieren especial atención: no es posible calcular un promedio sin elementos ni acceder a una posición inexistente. Estas situaciones se incorporan al diseño de pruebas.
+El último cero merece atención. El método \Codigo{get("A04", 0)} da la misma respuesta cuando falta el código y cuando el producto tiene cero unidades. Si se necesita distinguir ambos estados, compruebe primero \Codigo{"A04" in inventario}. Para filtrar los artículos agotados puede construir una lista nueva mientras recorre el diccionario.
 
 \SeccionLibro[Caso práctico]{Caso práctico. Implementación progresiva de una solución}
 
@@ -206,9 +218,10 @@ Se representan los materiales como registros y se acumulan sus subtotales. Esta 
 
 \Python[firstline=12,lastline=18]{ejemplos/03-caso-etapas.py}
 
+\Needspace{12\baselineskip}
 \subsection{Etapa 4. Funciones y programa integrado}
 
-Cada elemento de la lista es una terna con nombre, cantidad y precio en céntimos. \Codigo{evaluar\_compra(presupuesto, materiales)} devuelve \Codigo{(total, saldo, viable)}. Los dos primeros valores se expresan en céntimos y el tercero es booleano. Si un dato incumple las reglas de la \RefTabla{tab:requerimientos-del-caso-practico}, la función lanza \Codigo{ValueError}. El programa separa este cálculo de la impresión del informe.
+Cada terna contiene el nombre, la cantidad y el precio unitario en céntimos. La función \Codigo{evaluar\_compra} devuelve el total y el saldo en céntimos, seguidos de un valor booleano que indica si la compra es viable. Si un dato incumple la \RefTabla{tab:requerimientos-del-caso-practico}, la función lanza \Codigo{ValueError}.
 
 \Python*{ejemplos/03-caso-integrado.py}
 
@@ -220,15 +233,15 @@ La condición final ejecuta \Codigo{main} al iniciar directamente el archivo. As
 
 \input{tablas/41-casos-de-prueba-del-programa}
 
-Compare el total y el saldo con la prueba de escritorio del capítulo anterior. Después, cambie el presupuesto a 4650 y a 4000 céntimos y anticipe el saldo y la viabilidad. El \RefCapitulo{cap:04-pruebas-y-mejora} automatiza estas comprobaciones y vincula los casos de prueba con sus requisitos.
+Con los mismos materiales, pruebe los presupuestos de 4649, 4650 y 4651 céntimos. Los tres comparten el total de 4650. Antes de ejecutar, escriba las tres ternas que espera obtener. El \RefCapitulo{cap:04-pruebas-y-mejora} permite contrastar las predicciones y repetir esas comprobaciones automáticamente.
 
 \SeccionLibro{Cierre del capítulo}
 
 \subsection{Resumen}
 
-La programación convierte algoritmos en instrucciones ejecutables. Las variables, constantes y tipos representan los datos; los operadores expresan cálculos y condiciones; la entrada y salida conectan la solución con el usuario. Las estructuras secuenciales, selectivas y repetitivas organizan la ejecución. Las funciones permiten dividir responsabilidades, reutilizar procedimientos y comprobar resultados de forma aislada, mientras las colecciones agrupan datos y hacen posible procesar cantidades variables de información. El caso integrador mostró cómo construir una solución progresivamente y contrastarla con su diseño inicial.
+El programa organiza los materiales en una lista de ternas. Un ciclo valida cada registro y acumula los subtotales en céntimos. La función de cálculo entrega tres valores que pueden examinarse por separado. Solo al preparar el informe se convierten los importes en texto con dos decimales.
 
-\Needspace{11\baselineskip}
+\Needspace{18\baselineskip}
 \subsection{Términos clave}
 
 \input{tablas/42-glosario-del-capitulo-3}
@@ -238,11 +251,11 @@ La programación convierte algoritmos en instrucciones ejecutables. Las variable
 \begin{enumerate}
 \item ¿Qué decisiones quedan explícitas al llevar un algoritmo a Python?
 \item ¿Por qué Python distingue un entero de una cadena de texto?
-\item ¿Qué diferencia existe entre = y ==?
+\item ¿Qué diferencia existe entre \Codigo{=} y \Codigo{==}?
 \item ¿Cómo influye la precedencia en una expresión?
 \item ¿Por qué \Codigo{input()} requiere conversiones para realizar cálculos?
-\item ¿Cuándo es suficiente una estructura secuencial?
-\item ¿Qué diferencia existe entre \Codigo{if} independientes e \Codigo{if–elif–else}?
+\item Si un pago es exactamente de diez soles, ¿qué comparación lo incluiría en el contador?
+\item ¿Qué diferencia existe entre \Codigo{if} independientes y una cadena de \Codigo{if}, \Codigo{elif} y \Codigo{else}?
 \item ¿Cómo se garantiza que un ciclo \Codigo{while} termine?
 \item ¿En qué se diferencian un contador y un acumulador?
 \item ¿Qué distingue \Codigo{return} de \Codigo{print}?
@@ -263,6 +276,7 @@ La programación convierte algoritmos en instrucciones ejecutables. Las variable
 \item Filtrado. Construya una nueva lista con las calificaciones aprobatorias de una lista original, sin modificar esta última.
 \end{enumerate}
 
+\Needspace{17\baselineskip}
 \subsection{Desafíos de programación progresiva}
 
 \textbf{Desafío 1.} Biblioteca escolar. Implemente primero el registro de un préstamo, luego una decisión de vencimiento basada en días transcurridos, después un ciclo para varios préstamos y finalmente funciones para calcular y presentar un informe. Incluya pruebas de cero días y del límite de préstamo.

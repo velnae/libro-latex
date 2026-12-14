@@ -2,9 +2,9 @@
 \label{cap:02-diseno-algoritmico}
 \chaptermark{Diseño algorítmico}
 
-El diseño algorítmico convierte la especificación del problema en un procedimiento comprobable. \textcite{robins2003} distinguen conocer las instrucciones de un lenguaje y saber organizarlas para resolver un problema. En este capítulo se hace explícito ese paso al planificar el recorrido de los datos y contrastarlo con resultados calculados a mano.
+Un grupo tiene S/ 40,00 para materiales. Tras registrar cuadernos y lápices lleva gastados S/ 34,50. Al añadir las cartulinas, el total sube a S/ 46,50. ¿En qué momento puede el programa anunciar que faltan S/ 6,50? La respuesta depende de lo que se le haya pedido informar y de si quedan registros por leer.
 
-\textcite[pp.~9–10]{farrell2013} sitúa la planificación de la lógica antes de la codificación y destaca el uso del pseudocódigo, los diagramas de flujo y las pruebas de escritorio. En este capítulo se adopta ese enfoque mediante ejemplos originales vinculados con situaciones académicas, comerciales y cotidianas.
+\textcite{robins2003} distinguen el conocimiento de las instrucciones de la habilidad para combinarlas. Aquí practicaremos esa segunda habilidad al decidir dónde validar cada registro, qué conservar de los anteriores y cuándo emitir el informe. El pseudocódigo, los diagramas de flujo y las pruebas de escritorio permiten revisar esas decisiones antes de programar \parencite[pp.~9–10]{farrell2013}.
 
 \begin{resultados}
   \begin{itemize}
@@ -16,15 +16,15 @@ El diseño algorítmico convierte la especificación del problema en un procedim
 
 \section{Concepto y características de los algoritmos}
 
-Un algoritmo es una secuencia organizada de instrucciones que permite resolver un problema o realizar una tarea definida. En términos computacionales, especifica qué operaciones deben efectuarse, en qué orden y bajo qué condiciones. Un mismo problema puede admitir varios algoritmos; la elección depende de las restricciones, la claridad y el costo de ejecución.
+Un algoritmo especifica las operaciones que transforman unas entradas en el resultado buscado. Para cada dato admitido, las instrucciones deben indicar cómo continuar hasta llegar al final. Una manera de comprobar su precisión consiste en entregar el procedimiento a dos personas y observar en qué paso necesitan pedir una aclaración.
 
-Por ejemplo, para calcular el importe de una compra se necesita conocer el precio unitario y la cantidad de unidades. El algoritmo multiplica ambos valores y presenta el resultado. La multiplicación es una operación; el algoritmo comprende además la obtención de los datos, las condiciones de validez y la comunicación del importe.
+«Calcule el importe» deja abierta una pregunta si la hoja contiene varias filas. Para una fila basta con multiplicar cantidad por precio. Para el pedido completo hay que repetir el cálculo y sumar los subtotales. Si la hoja llega vacía, el procedimiento también debe dar una respuesta.
 
 \input{tablas/18-caracteristicas-de-un-algoritmo}
 
 \subsection{Algoritmo, programa y proceso}
 
-Un algoritmo es la descripción de la solución; un programa es una implementación expresada en un lenguaje ejecutable; un proceso es una instancia de ejecución de un programa. Esta distinción permite revisar la lógica sin depender de un lenguaje específico. La expresión de una solución mediante pseudocódigo tampoco garantiza que pueda ejecutarse directamente.
+La regla de conversión de minutos que veremos a continuación es un \emph{algoritmo}. Al escribirla en Python obtenemos un \emph{programa}. Si dos estudiantes lo ejecutan en sus equipos, cada uno inicia un \emph{proceso} con sus propios datos. Pueden obtener duraciones distintas con las mismas instrucciones.
 
 \subsection{Ejemplo: conversión de minutos a horas y minutos}
 
@@ -32,77 +32,78 @@ Si una actividad dura 145 minutos, se obtiene el cociente entero al dividir entr
 
 \Pseudocodigo{02-conversion-minutos.txt}
 
-DIV representa el cociente entero y MOD el residuo. El ejemplo presupone una entrada válida; si esta no está garantizada, se requiere una comprobación previa. Esta separación entre supuestos y acciones será importante en todo el capítulo.
+\Codigo{DIV} da el cociente entero y \Codigo{MOD} el residuo. Para comprobar la respuesta, reconstruya la duración original. Se cumple que \(60\times2+25=145\). También \(60\times1+85=145\), pero 85 minutos aún contienen una hora completa. Por eso se exige que el residuo esté entre 0 y 59. La entrada debe haberse validado antes del cálculo.
 
 \section{Análisis de requerimientos y condiciones del problema}
 
-Un requerimiento describe una necesidad que debe satisfacer la solución. Antes de diseñar instrucciones es necesario esclarecer qué se espera del sistema, cuáles son las reglas aplicables y cómo se determinará que el resultado es aceptable. Una solicitud como «calcular las notas» es insuficiente mientras no se definan la escala, las ponderaciones y la condición de aprobación.
+Un requerimiento indica qué necesita obtener quien utilizará la solución. «Calcule las notas» admite varias interpretaciones. Con 14, 12 y 16, la media aritmética es 14 y el promedio con pesos de 30, 30 y 40 por ciento es 14,2. Ambos cálculos son correctos para reglas distintas.
 
-\textcite[pp.~8–10]{farrell2013} señala la importancia de comprender las necesidades del usuario y planificar los pasos de la solución. En la práctica, esa comprensión puede documentarse mediante entrevistas, ejemplos de resultados y especificaciones de los datos.
+La planificación exige comprender qué resultado necesita el usuario \parencite[pp.~8–10]{farrell2013}. Para aclararlo, conviene pedir un ejemplo resuelto con tres notas diferentes. Con 11, 11 y 11, los dos métodos coinciden y la ambigüedad pasa inadvertida.
 
+\Needspace{19\baselineskip}
 \subsection{Requerimientos funcionales, restricciones y criterios de aceptación}
 
 Los requerimientos funcionales describen las operaciones que debe realizar la solución. Las restricciones delimitan los datos y las acciones permitidas; los criterios de aceptación establecen resultados observables que permiten comprobar el cumplimiento. Las condiciones no funcionales, como tiempo de respuesta o facilidad de uso, también pueden afectar el diseño.
 
 \input{tablas/19-especificacion-de-un-calculo-de-calificaciones}
 
-La regla de aprobación del ejemplo es una decisión explícita de modelado, no una afirmación sobre un reglamento institucional. El promedio se compara sin redondear; si se presenta con dos decimales, ese formato de salida no modifica la decisión.
+En este ejercicio se acordó usar la media aritmética y compararla con 11 antes de redondear. Por ejemplo, una media de 10,996 se mostraría como 11,00 con dos decimales. Si el informe solo permite dos cifras decimales, conviene indicar también qué valor determinó la condición académica.
 
 \subsection{Precondiciones y poscondiciones}
 
-Una precondición establece qué debe cumplirse antes de ejecutar una operación; una poscondición describe qué se garantiza al finalizarla correctamente. Para calcular una media de tres notas, una precondición es que las tres sean numéricas y válidas. La poscondición es que el resultado sea la suma dividida entre tres y pertenezca al intervalo de 0 a 20. Si no se cumple la precondición, la solución debe tratar el error de acuerdo con su especificación.
+Una \emph{precondición} describe lo que debe cumplirse al iniciar una operación. Para calcular la media, el módulo recibe tres notas numéricas entre 0 y 20. Una \emph{poscondición} describe el resultado que garantiza al terminar. La media debe ser la suma de las tres notas dividida entre tres y quedar entre la menor y la mayor. Si las notas son 10, 11 y 12, obtener 18 incumple esta última condición aunque 18 sea una nota admisible.
 
 \section{Identificación de datos de entrada, procesamiento y resultados esperados}
 
-El modelo entrada–proceso–salida (EPS) representa la transformación que realiza una solución. \textcite[p.~9]{farrell2013} presenta una herramienta equivalente, denominada gráfica IPO por sus iniciales en inglés. Identificar estos componentes permite evitar cálculos innecesarios y detectar datos faltantes. La \RefFigura{fig:modelo-eps} resume los tres componentes.
+El modelo entrada–proceso–salida (EPS) permite reconstruir un cálculo a partir de la respuesta que se espera entregar. Corresponde a la gráfica IPO que describe \textcite[p.~9]{farrell2013}. La \RefFigura{fig:modelo-eps} muestra el recorrido de los datos.
 
 \FiguraLibro{04-modelo-eps}{Modelo de entrada, procesamiento y salida}{fig:modelo-eps}
 
-Las entradas pueden ser valores proporcionados por una persona, lecturas de sensores o registros previamente almacenados. El procesamiento incluye operaciones aritméticas, comparaciones, conteos y transformaciones. Las salidas pueden ser números, mensajes, listas o decisiones. Un valor intermedio no es necesariamente una salida: solo lo será si la especificación exige comunicarlo.
+Una cafetería cobra S/ 4,50 por cada menú y ofrece un descuento del 10\,\% en un pedido de cuatro. Quien paga quiere saber cuánto ahorra y cuánto debe entregar. De los S/ 18,00 iniciales se descuentan S/ 1,80 y se cobran S/ 16,20. En este informe el subtotal es un dato intermedio. Si se exige imprimirlo en el comprobante, también se convierte en una salida.
 
 \input{tablas/20-modelo-eps-para-un-pedido-de-cafeteria}
 
 \subsection{Diccionario de datos}
 
-El diccionario de datos documenta el significado, el dominio y las unidades de cada elemento. Por ejemplo, una cantidad de productos no debe confundirse con un precio. En problemas monetarios conviene definir si se trabajará con céntimos enteros o decimales exactos y en qué momento se redondeará.
+El diccionario de datos fija el significado, la unidad y los valores permitidos de cada dato. Para reproducir el pedido anterior, la tasa se registra como \(0{,}10\). Introducir 10 en ese campo multiplicaría el descuento por cien. La restricción de la tabla permite detectar el error antes de cobrar.
 
 \input{tablas/21-diccionario-de-datos-del-pedido}
 
 \section{Diseño de estrategias para resolver problemas}
 
-Diseñar una estrategia consiste en seleccionar un método de resolución compatible con los datos y las restricciones. La estrategia debe justificarse antes de convertirla en instrucciones detalladas. Los ejemplos siguientes constituyen una síntesis didáctica de técnicas elementales, no una clasificación exhaustiva de algoritmos.
+Un pedido puede plantear dos consultas distintas. Para averiguar si contiene un producto concreto basta con encontrar la primera coincidencia. Para informar cuántas unidades se pidieron hay que considerar todas las filas donde figure ese producto. La pregunta determina cuándo puede detenerse el recorrido.
 
 \input{tablas/22-estrategias-elementales-de-diseno}
 
 \subsection{Comparación de alternativas}
 
-Para localizar un código en una lista sin ordenar, una búsqueda lineal examina los elementos uno a uno y puede detenerse al encontrar el objetivo. Una búsqueda binaria reduce el intervalo a la mitad en cada paso, pero exige que los elementos estén ordenados y que sea posible acceder a su posición intermedia. Si solo se realizará una consulta, ordenar previamente podría añadir un costo innecesario; si se realizarán muchas, puede resultar conveniente.
+Busquemos el código 31 en la lista \(8,12,19,24,31,40,52\). Una búsqueda lineal examina cinco elementos hasta encontrarlo. La búsqueda binaria empieza por 24. Como la lista está ordenada, descarta los cuatro primeros elementos. Compara entonces con 40 y por último con 31. Son tres consultas en este ejemplo \parencite{blackBinary,blackLinear}.
 
-La elección no depende únicamente del número de instrucciones escritas. Importan el volumen de datos, la frecuencia de ejecución, las precondiciones y la facilidad para verificar la solución. En los primeros diseños se priorizará la corrección y la claridad, sin perder de vista el costo de las operaciones.
+Intercambie 8 y 31. La primera comparación de la búsqueda binaria seguiría dando 24 y descartaría justo la mitad que contiene el código. Para una consulta aislada sobre datos desordenados, el recorrido lineal evita el trabajo de ordenarlos. Si la lista se mantiene ordenada y admite acceso directo por posición, muchas consultas pueden aprovechar esa preparación.
 
 \subsection{Tres estructuras básicas}
 
-La secuencia ejecuta acciones en orden; la selección permite elegir una rama según una condición; la repetición permite ejecutar un bloque varias veces. \textcite[pp.~86–95]{farrell2013} estudia estas estructuras como base de la programación estructurada. Combinarlas permite expresar soluciones complejas de forma organizada.
+La programación estructurada combina secuencia, selección y repetición \parencite[cap.~3]{farrell2013}. En el pedido, primero leemos una fila y después calculamos su subtotal. Esa dependencia fija la \emph{secuencia}. Una \emph{selección} decide si los datos son válidos. La \emph{repetición} aplica las mismas instrucciones a las filas restantes.
 
 \section{Descomposición de soluciones y refinamiento paso a paso}
 
-La descomposición de una solución divide el procedimiento general en tareas con responsabilidades delimitadas. El refinamiento sucesivo transforma cada tarea abstracta en acciones más concretas, hasta alcanzar instrucciones suficientemente precisas para su implementación. No debe confundirse con la descomposición del problema: aquella identifica necesidades; esta organiza las acciones para satisfacerlas.
+Descomponer un informe de asistencia supone repartir responsabilidades. Una tarea comprueba los registros, otra obtiene las cantidades y una tercera presenta el porcentaje. Refinar una tarea consiste en precisar cómo se cumplirá. Para contar asistencias hay que acordar qué marca suma una unidad y qué hacer con una marca desconocida.
 
-La modularización facilita la comprensión y la reutilización de partes de la solución \parencite[pp.~48–51]{farrell2013}. En un diseño inicial puede representarse cada módulo mediante su nombre, entradas y resultados, aun cuando todavía no se haya elegido el lenguaje de programación.
+Este reparto permite reutilizar una tarea en varios informes \parencite[pp.~48–51]{farrell2013}. Si el módulo de conteo devuelve el par «presentes, sesiones», tanto el informe individual como el resumen del curso pueden utilizarlo.
 
 \subsection{Ejemplo: informe de asistencia}
 
-Una institución desea calcular el porcentaje de asistencia de un estudiante. Se supone que cada registro válido corresponde a una sesión programada y contiene P (presente) o A (ausente). Una lista vacía se informa como ausencia de datos, no como 0 \% de asistencia.
+Para las marcas P, A, P y P, el recuento es de tres presencias en cuatro sesiones. La asistencia asciende al 75\,\%. Con cuatro ausencias es del 0\,\%. Si la lista está vacía, falta el denominador y corresponde informar «Sin sesiones registradas».
 
 \input{tablas/23-refinamiento-de-la-solucion-de-asistencia}
 
 \FiguraLibro{05-descomposicion-informe}{Descomposición jerárquica del informe de asistencia}{fig:descomposicion-informe}
 
-Una gráfica de jerarquía muestra responsabilidades, no necesariamente el orden temporal de todas las instrucciones. Para especificar ese orden se emplea pseudocódigo o un diagrama de flujo. El refinamiento finaliza cuando las tareas pueden expresarse sin recurrir a instrucciones ambiguas como «procesar correctamente».
+En el diagrama de jerarquía, dos tareas situadas a la misma altura pueden depender una de otra. Intente calcular el porcentaje antes de validar las marcas. ¿En cuántas sesiones participó quien tiene los registros P, A y X? El procedimiento debe detenerse al encontrar X para evitar que el informe interprete una marca desconocida como ausencia.
 
 \section{Representación de algoritmos mediante pseudocódigo}
 
-El pseudocódigo es una representación textual de la lógica de una solución que utiliza convenciones cercanas al lenguaje natural y a las instrucciones de programación. \textcite[pp.~14–15]{farrell2013} explica su flexibilidad como herramienta de planificación. No existe una sintaxis universal; por ello, en esta obra se adoptan convenciones en español, sin exigir compatibilidad directa con un intérprete particular.
+El pseudocódigo permite ensayar la lógica con palabras y símbolos elegidos para el problema \parencite[pp.~14–15]{farrell2013}. Usaremos la flecha para asignar valores y la sangría para mostrar qué instrucciones pertenecen a cada bloque. Una comprobación práctica consiste en leer en voz alta dónde empieza y dónde termina cada decisión o ciclo.
 
 \input{tablas/24-convenciones-de-pseudocodigo-del-libro}
 
@@ -116,7 +117,7 @@ Se presupone que base y altura son números positivos, expresados en la misma un
 
 \Pseudocodigo{02-seleccion.txt}
 
-El saldo inicial se supone no negativo. La rama verdadera realiza el retiro y la falsa conserva el saldo. La igualdad entre importe y saldo debe admitirse, porque deja un saldo de cero.
+Con un saldo de S/ 20, retirar S/ 20 deja la cuenta en cero. Solicitar S/ 21 conserva los S/ 20 disponibles. También se rechaza un importe de S/ \ensuremath{-}2, pues restarlo aumentaría el saldo a S/ 22. Cada parte de la condición impide un error distinto.
 
 \subsection{Estructura repetitiva}
 
@@ -126,7 +127,7 @@ Se presupone que n es un entero no negativo y cada gasto es no negativo. El cont
 
 \section{Representación gráfica mediante diagramas de flujo}
 
-El diagrama de flujo representa gráficamente las operaciones y el control de un algoritmo. \textcite[pp.~16–19]{farrell2013} presenta símbolos para distinguir entrada, proceso, salida y dirección del flujo. Los diagramas ayudan a identificar rutas alternativas, conexiones incorrectas y ciclos sin condiciones de terminación.
+Para leer un diagrama de flujo, coloque un dedo en el inicio y siga las flechas con una entrada concreta. Cada decisión obliga a escoger un camino. La \RefFigura{fig:simbolos-flujo} recoge las convenciones de representación descritas por \textcite[pp.~16–19]{farrell2013}.
 
 \FiguraLibro{06-simbolos-flujo}{Símbolos elementales de un diagrama de flujo}{fig:simbolos-flujo}
 
@@ -134,15 +135,15 @@ El óvalo delimita el comienzo o final; el paralelogramo representa entrada o sa
 
 \subsection{Ejemplo: clasificación de temperatura}
 
-Un sensor informa una temperatura numérica en grados Celsius. Como regla ilustrativa, se genera una alerta si la temperatura es mayor o igual a 30 °C; de lo contrario se informa un estado normal. No se trata de un umbral médico ni de seguridad industrial. La \RefFigura{fig:clasificacion-umbral} muestra las dos ramas de la decisión.
+Un sensor de aula activa una alerta cuando la temperatura alcanza 30 °C. Este umbral se fija para el ejercicio. Antes de seguir las flechas de la \RefFigura{fig:clasificacion-umbral}, prediga el mensaje para 29, 30 y 31 °C.
 
 \FiguraLibro{07-clasificacion-umbral}{Diagrama de flujo de una clasificación por umbral}{fig:clasificacion-umbral}
 
-Para comprobar la correspondencia con el pseudocódigo, cada símbolo debe tener una instrucción equivalente y cada rama debe conducir a un resultado. Las entradas 29, 30 y 31 permiten examinar ambos caminos y el límite de la condición.
+Para 29 °C se sigue la rama «No». Tanto 30 como 31 °C llevan a «Sí». Si se reemplaza \(\geq\) por \(>\), solo cambia el recorrido de 30 °C. Una prueba con las otras dos temperaturas dejaría pasar el error.
 
 \section{Seguimiento manual de algoritmos mediante tablas de prueba}
 
-La prueba de escritorio consiste en simular manualmente las instrucciones del algoritmo, registrando los valores de las variables y las decisiones tomadas. \textcite[p.~10]{farrell2013} la presenta como una forma de revisar la lógica antes de codificar. Una tabla de seguimiento documenta cada cambio relevante; no debe limitarse a mostrar el resultado final.
+Una prueba de escritorio reproduce el algoritmo a mano \parencite[p.~10]{farrell2013}. En cada fila anotaremos el dato leído y el valor que conserva el acumulador al terminar la iteración. Si dos soluciones discrepan, interesa localizar la primera fila en que dejan de coincidir.
 
 \subsection{Ejemplo: suma de tres gastos}
 
@@ -150,7 +151,7 @@ La prueba de escritorio consiste en simular manualmente las instrucciones del al
 
 \input{tablas/25-prueba-de-escritorio-con-gastos-de-s-12-8-y-15}
 
-El resultado esperado, calculado de manera independiente, es S/ 35. Si el acumulador se inicializara dentro del ciclo, el resultado sería S/ 15, correspondiente al último gasto. El seguimiento revela el punto exacto en que la lógica se aparta del objetivo.
+La suma esperada es S/ 35. Si por error se pone el total a cero al empezar cada vuelta, la primera fila sigue dando 12. La segunda ya da 8 en vez de 20 y la tercera termina en 15. El primer indicio del fallo aparece una vuelta antes de la salida final.
 
 \subsection{Seguimiento de decisiones y ciclos}
 
@@ -158,7 +159,7 @@ En una selección conviene registrar si la condición evaluada es verdadera o fa
 
 \input{tablas/26-seguimiento-de-un-ciclo-de-cuenta-regresiva}
 
-La tabla supone que la instrucción de actualización resta una unidad al contador después de mostrarlo. Se observa que el ciclo finaliza al llegar a cero; si el valor inicial es cero, no se muestra ningún número.
+El contador se reduce después de mostrarlo. Al llegar a cero se evalúa una vez más la condición. Por eso la tabla tiene cuatro filas para tres números impresos. Si el contador empezara en cero, bastaría una evaluación y la salida quedaría vacía.
 
 \section{Validación de la lógica y comprobación de resultados}
 
@@ -174,9 +175,15 @@ Para este ejemplo, se considera inválida una edad negativa o no entera. Una eda
 
 \subsection{Argumentos de corrección}
 
-Una forma elemental de justificar un ciclo de suma consiste en observar que, después de procesar k elementos, el acumulador contiene la suma de los primeros k valores. Antes del ciclo, k es cero y la suma es cero. Cada iteración incorpora el siguiente valor, conservando esa propiedad. Cuando k alcanza la longitud de la lista, el acumulador contiene la suma completa. Si el contador avanza una posición cada vez, el ciclo termina. Esta propiedad que se conserva se denomina invariante.
+Llamamos \emph{invariante} a una propiedad que se cumple al comenzar el ciclo y que cada vuelta conserva. Para argumentar la corrección de un ciclo se estudian el inicio, la conservación de la propiedad y lo que esta permite concluir a la salida. También se justifica que el ciclo termina \parencite{cornellLoop}.
 
-La revisión final debe comprobar que todas las entradas requeridas están definidas, que las variables tienen valores antes de usarse, que las ramas cubren los casos previstos, que los ciclos terminan y que los resultados coinciden con los criterios de aceptación. Si se descubre un error, se modifica el diseño y se repiten las pruebas pertinentes.
+\begin{resultados}[¿Por qué funciona la suma?]
+\textbf{Inicio.} Antes de leer un gasto, el total es cero. Coincide con la suma de una lista vacía.
+
+\textbf{Cada vuelta.} Si el acumulador contiene la suma de los primeros \(k\) gastos, añadir el siguiente deja registrada la suma de los primeros \(k+1\).
+
+\textbf{Terminación.} Quedan \(n-k\) gastos por leer. Cada vuelta reduce esa cantidad en uno. Al llegar a cero, el acumulador contiene la suma de los \(n\) gastos.
+\end{resultados}
 
 \SeccionLibro[Caso práctico]{Caso práctico. Diseño del algoritmo de presupuesto}
 
@@ -193,7 +200,7 @@ El conteo \(n\) indica cuántos registros se leerán. Cada registro contiene un 
 
 \input{tablas/29-modelo-eps-del-caso-integrador}
 
-Se selecciona un recorrido secuencial con acumulación, pues cada producto contribuye una vez al total. La comparación con el presupuesto se efectúa después de procesar todos los productos válidos. No se necesita almacenar todos los subtotales para obtener el resultado final.
+El objetivo combina una decisión con dos importes. Si el total supera el presupuesto, ya se sabe que la compra será inviable siempre que los demás datos sean válidos, pues cada precio es no negativo. Aun así, hay que completar el recorrido para conocer el faltante exacto y detectar posibles errores en las filas pendientes.
 
 \subsection{Pseudocódigo de la solución}
 
@@ -215,13 +222,13 @@ El saldo es \(10\,000 - 4\,650 = 5\,350\) céntimos. La compra es viable porque 
 
 \input{tablas/31-comprobacion-de-escenarios-adicionales}
 
-La corrección del cálculo se justifica porque después de cada iteración el acumulador contiene el costo de todos los productos procesados. El contador avanza hasta n, de modo que el recorrido termina. La decisión final clasifica todos los saldos posibles en dos ramas mutuamente excluyentes. Los datos inválidos conducen a una salida de error antes de generar un resultado de compra.
+Volvamos a los S/ 40,00 del inicio. Con los tres registros ya validados, el saldo es de \(-650\) céntimos. Si el grupo añadiera una cartulina a S/ 3,00, seguiría sin alcanzar el dinero, pero faltarían S/ 9,50. Detenerse en cuanto se agotara el dinero habría dejado fuera el costo de esa última unidad.
 
 \SeccionLibro{Cierre del capítulo}
 
 \subsection{Resumen}
 
-El diseño algorítmico transforma la especificación en un procedimiento comprobable. El modelo EPS define los datos y el refinamiento ordena las operaciones. Represente el diseño como pseudocódigo o diagrama y use pruebas de escritorio para seguir sus decisiones y verificar las salidas antes de programar.
+El resultado solicitado determina qué datos se conservan y cuándo termina el algoritmo. Para responder cuánto falta, el acumulador debe incluir hasta la última compra válida. El diagrama permite localizar la salida del ciclo, la tabla de seguimiento muestra lo que se suma en cada vuelta y el invariante explica por qué el total incluye todos los registros.
 
 \Needspace{11\baselineskip}
 \subsection{Términos clave}
@@ -242,7 +249,7 @@ El diseño algorítmico transforma la especificación en un procedimiento compro
 \item ¿Cómo se representa una decisión en un diagrama de flujo?
 \item ¿En qué se diferencian un caso de prueba y una tabla de seguimiento?
 \item ¿Por qué deben evaluarse los valores límite?
-\item ¿Por qué las pruebas exitosas no garantizan por sí solas la corrección universal?
+\item Si solo interesara saber si alcanza el dinero y los datos ya estuvieran validados, ¿cuándo podría terminar antes el cálculo?
 \end{enumerate}
 
 \subsection{Ejercicios de diseño algorítmico}

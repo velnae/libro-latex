@@ -1,13 +1,13 @@
 \chapter{Introducción}
 
-Una solución computacional empieza por formular el problema, identificar los datos que intervienen y definir el resultado que se quiere obtener. La formulación también hace explícitas las condiciones que debe cumplir ese resultado.
+En una biblioteca hay dos ejemplares del mismo título. Uno está prestado y el otro se encuentra en la sala de lectura. Un estudiante pregunta si puede llevarse el libro a casa. ¿Basta con saber que hay un ejemplar en la biblioteca?
 
-\textcite{farrell2013} aborda la importancia de desarrollar la lógica de los programas antes de proceder a su implementación mediante un lenguaje de programación. Desde esta perspectiva, el diseño de una solución constituye una etapa fundamental para obtener programas organizados y funcionales.
+La respuesta depende de una regla que el inventario puede haber omitido. Si el segundo ejemplar es de consulta en sala, el estudiante tendrá que esperar. Un programa que cuente ejemplares presentes responderá una pregunta distinta de la que se le hizo.
 
-Para determinar la condición académica de un estudiante, por ejemplo, se deben identificar las calificaciones que intervienen, la regla de cálculo y el criterio de aprobación. Con esas condiciones se puede comprobar el resultado en casos concretos antes de escribir el programa.
-
-Este procedimiento ilustra la descomposición y la abstracción que \textcite{wing2006} vincula con la resolución de problemas complejos. El recorrido del libro empieza al definir el resultado esperado y termina al comprobarlo con ejemplos, tal como resume la \RefFigura{fig:proceso-resolucion}.
+Para resolver el problema hay que identificar el ejemplar, comprobar su estado y consultar la modalidad de préstamo. En esta manera de reformular la pregunta intervienen la descomposición y la abstracción que describe \textcite{wing2006}. Una vez tomada esa decisión, es posible anticipar qué respuesta debería recibir el estudiante.
 
 \FiguraLibro{01-proceso-resolucion}{Proceso general de resolución de problemas computacionales}{fig:proceso-resolucion}
 
-En el ejemplo de las calificaciones, comprobar la solución exige anticipar el resultado con datos concretos, como un promedio que coincide con el mínimo de aprobación. Con ese resultado esperado se puede revisar tanto la regla escrita como el comportamiento del programa.
+El recorrido de la \RefFigura{fig:proceso-resolucion} puede empezar de nuevo al evaluar una respuesta inesperada. Si todos los libros de consulta aparecen disponibles para préstamo, conviene revisar qué significa «disponible» antes de cambiar una línea de código.
+
+Los cuatro capítulos desarrollan otro problema que también exige precisar una regla cotidiana. Un grupo de estudiantes quiere saber si le alcanza el dinero para comprar materiales. Seguiremos la decisión desde la lista de precios hasta las pruebas del programa, con especial atención al caso en que el costo coincide con el presupuesto.

@@ -2,11 +2,11 @@
 \label{cap:04-pruebas-y-mejora}
 \chaptermark{Pruebas, depuración y mejora}
 
-Un programa que se ejecuta sin mostrar errores no necesariamente resuelve el problema para el cual fue diseñado. La construcción de una solución exige comprobar que las instrucciones producen resultados coherentes, que las entradas se interpretan correctamente y que las condiciones definidas durante el análisis se respetan. La evaluación no es una actividad reservada al final: acompaña el diseño, la implementación y las modificaciones posteriores.
+Un programa informa que la compra de S/ 46,50 es viable con S/ 100,00 e inviable con S/ 40,00. Los dos resultados coinciden con lo esperado. ¿Bastan para saber si se aceptará la compra cuando el grupo reúna exactamente S/ 46,50?
 
-Este capítulo desarrolla un proceso de trabajo basado en evidencias: establecer resultados esperados, ejecutar pruebas, registrar diferencias, localizar sus causas y modificar la solución sin introducir nuevos defectos. Se retoma el control de presupuesto de materiales desarrollado en los capítulos anteriores, ahora como un problema integral de calidad de software.
+Las condiciones \Codigo{saldo > 0} y \Codigo{saldo >= 0} dan la misma respuesta en las dos pruebas. Para distinguirlas hace falta un saldo de cero. Este capítulo sigue la pista de ese fallo desde el requisito hasta la prueba que lo detecta.
 
-\textcite[pp.~12–13]{farrell2013} explica que una ejecución satisfactoria con un conjunto de datos no permite concluir que toda la lógica sea correcta. Esta observación fundamenta la necesidad de elegir cuidadosamente los datos de prueba.
+Al elegir los datos conviene preguntarse qué equivocación podría pasar inadvertida con los ejemplos disponibles \parencite[pp.~12–13]{farrell2013}.
 
 \begin{resultados}
   \begin{itemize}
@@ -19,23 +19,23 @@ Este capítulo desarrolla un proceso de trabajo basado en evidencias: establecer
 
 \section{Importancia de la verificación y validación de programas}
 
-La verificación consiste en comprobar que una solución cumple las especificaciones establecidas. La validación, en cambio, busca determinar si la solución satisface la necesidad real de las personas que la utilizarán. Ambas perspectivas se complementan: una aplicación puede cumplir perfectamente una especificación que no representa adecuadamente el problema original.
+La \emph{verificación} contrasta el producto con su especificación. La \emph{validación} examina si resuelve el problema de quienes lo usarán \parencite[sección~1.1]{istqb2024}. Cada pregunta requiere una evidencia distinta.
 
-En un sistema de presupuesto, verificar significa comprobar que el total corresponde a la suma de los subtotales y que una compra exactamente igual al presupuesto se considera viable. Validar significa confirmar con el usuario que el informe contiene la información necesaria para decidir si puede efectuar la compra y que las unidades monetarias son comprensibles.
+Suponga que el grupo tiene S/ 40,00. Para verificar el cálculo podemos restar en papel \(4\,000-4\,650=-650\) céntimos y contrastar ese número con el valor devuelto por la función. Para validar el informe, se lo mostramos al responsable de la compra y le pedimos que determine cuánto dinero debe conseguir.
 
-La verificación puede realizarse sin ejecutar el programa mediante revisión de requisitos, inspección de código y pruebas de escritorio. También puede realizarse dinámicamente, ejecutando funciones con datos seleccionados. La validación incorpora escenarios de uso, revisión de prototipos y comprobación de los criterios de aceptación con los interesados.
+Si la pantalla muestra únicamente «\ensuremath{-}650», el cálculo puede ser exacto y aun así dejar dudas sobre la unidad. Un informe que muestra el saldo en soles y explica que el presupuesto es insuficiente permite comprobar cómo interpreta el resultado el lector.
 
 \input{tablas/43-verificacion-y-validacion}
 
-Principio de calidad. Una prueba exitosa aporta evidencia para un caso concreto; no demuestra por sí sola la ausencia de defectos.
+Ambas comprobaciones pueden empezar con un boceto del informe y los tres precios anotados en papel. La ejecución del programa aporta después otra evidencia, al mostrar qué recibe realmente el usuario.
 
 \section{Diseño de casos de prueba y resultados esperados}
 
-Un caso de prueba describe las condiciones necesarias para evaluar un comportamiento específico. Debe identificar el requisito, los datos de entrada, las precondiciones, las acciones y el resultado esperado. Después de ejecutar la solución se registra el resultado observado y se determina si coincide con la expectativa.
+Un caso de prueba registra la regla que se examina, las condiciones iniciales, las entradas, la acción y la respuesta prevista. Después de ejecutar la prueba se añade el resultado observado. Si ambas respuestas difieren, el registro debe permitir que otra persona reproduzca la discrepancia.
 
-El resultado esperado se obtiene de la especificación o de un cálculo independiente, no copiando el resultado producido por el programa. De lo contrario, un error podría convertirse en una expectativa equivocada. En el ejemplo de presupuesto, si se solicitan cuatro unidades de 350 céntimos, el resultado esperado es 1400 céntimos, calculado antes de la ejecución.
+Para establecer una expectativa independiente, calcule el importe de cuatro artículos de S/ 3,50 como dos pares de S/ 7,00. La función de multiplicación debe devolver 1400 céntimos. Copiar como expectativa lo que imprimió el propio programa haría que la primera equivocación quedara incorporada a la prueba.
 
-Las pruebas unitarias evalúan funciones o componentes aislados. Las pruebas de integración comprueban cómo interactúan, las pruebas del sistema evalúan el comportamiento global y las pruebas de aceptación contrastan la solución con los requisitos del usuario. El proyecto utiliza \Codigo{unittest} para agrupar y ejecutar las comprobaciones de Python \parencite{python312unittest}.
+Una prueba unitaria puede aislar el cálculo del subtotal. Una de integración comprueba, por ejemplo, que el cálculo y el formateo usen la misma unidad. Una prueba del sistema recorre la aplicación completa y una de aceptación examina un escenario acordado con el usuario. Usaremos \Codigo{unittest} para automatizar las comprobaciones del proyecto \parencite{python312unittest}.
 
 \input{tablas/44-registro-de-casos-de-prueba}
 
@@ -47,65 +47,65 @@ La instrucción \Codigo{assert} interrumpe la ejecución con \Codigo{AssertionEr
 
 \section{Pruebas con datos normales, límites e inválidos}
 
-Los datos normales representan situaciones habituales dentro del dominio permitido. Los datos límite se encuentran en los extremos del intervalo válido o inmediatamente junto a ellos. Los datos inválidos incumplen las restricciones del problema y deben rechazarse de manera controlada.
+Una nota de 14 permite comprobar el funcionamiento habitual de un registro de calificaciones enteras de 0 a 20. ¿Qué error podría pasar inadvertido? Si la condición fuera \Codigo{0 < nota < 20}, el 14 pasaría la prueba, aunque las dos notas extremas serían rechazadas.
 
-La técnica de particiones de equivalencia agrupa entradas que se espera sean tratadas de forma semejante. Por ejemplo, para una calificación entera entre 0 y 20, los valores menores que cero forman una clase inválida, los valores de 0 a 20 una clase válida y los superiores a 20 otra clase inválida. El análisis de valores límite selecciona valores próximos a los puntos donde cambia el comportamiento.
+La \emph{partición de equivalencia} agrupa entradas para las que se espera un trato semejante. Entre los enteros distinguimos tres grupos, los menores que 0, los de 0 a 20 y los mayores que 20. El \emph{análisis de valores límite} dirige la atención a los extremos de esos grupos y a sus vecinos \parencite[secciones~4.2.1–4.2.2]{istqb2024}.
 
-Estas técnicas reducen la cantidad de casos necesarios sin garantizar cobertura exhaustiva. Si existen varias entradas relacionadas, también deben probarse combinaciones relevantes: una compra con presupuesto cero, una lista vacía o una cantidad positiva con precio cero, según las reglas acordadas.
+Alrededor de 0 elegimos \ensuremath{-}1, 0 y 1. Alrededor de 20 elegimos 19, 20 y 21. Los valores 1 y 19 permiten detectar una regla que, por error, acepte los extremos y rechace alguna nota inmediatamente interior.
 
 \input{tablas/45-pruebas-para-una-nota-entera-de-0-a-20}
 
 \Python{ejemplos/04-validacion-nota.py}
 
-Se emplea type(nota) is \Codigo{int} para excluir expresamente los booleanos, que en Python son una subclase de \Codigo{int}. Esta decisión responde a la especificación ficticia del ejemplo; no se presupone que todas las instituciones utilicen calificaciones enteras.
+La comprobación \Codigo{type(nota) is int} excluye \Codigo{True}. Aunque en Python los booleanos son una subclase de \Codigo{int}, el ejercicio exige una nota entera. El texto \Codigo{"14"} también queda fuera del dominio de esta función. La conversión desde texto correspondería al módulo de entrada.
 
 \section{Seguimiento de la ejecución y análisis de resultados}
 
-Para seguir la ejecución, registre el valor de las variables, las condiciones evaluadas y la salida después de cada paso relevante. Esta tabla permite contrastar el estado observado con el esperado. El ejercicio pone en práctica la propuesta de explicitar el comportamiento del programa durante la ejecución \parencite{sorva2013}.
+Seguir una ejecución consiste en registrar cómo cambia el estado del programa \parencite{sorva2013}. Para el caso de los materiales, anote el subtotal que entra en cada vuelta y cuánto hay acumulado al salir. Luego compare la tabla con las líneas que imprime el programa.
 
-En los ciclos resulta especialmente importante distinguir el estado anterior y posterior de un acumulador. Un total inicial incorrecto, una actualización duplicada o una condición que omite el último elemento pueden afectar todos los resultados posteriores.
+Los lápices y las cartulinas cuestan lo mismo en total. Si el programa contara dos veces los lápices y omitiera las cartulinas, la suma final seguiría siendo correcta. Para descubrirlo se puede registrar además el nombre o cambiar un solo precio.
 
 \Python{ejemplos/04-seguimiento.py}
 
 \input{tablas/46-seguimiento-del-acumulador}
 
-El invariante del ciclo establece que, después de procesar k elementos, total equivale a la suma de los primeros k importes. Al finalizar, los tres elementos han sido procesados y el acumulador debe ser 4650. Si se observa un valor diferente, se compara la primera iteración divergente con la tabla para reducir el espacio de búsqueda del defecto.
+Subamos el precio unitario de cada cartulina de 300 a 301 céntimos. Las dos primeras filas deben permanecer iguales y la última debe sumar 1204. El nuevo total será 4654 céntimos. Si sigue siendo 4650, conviene revisar qué registro se está leyendo en la tercera vuelta.
 
 \section{Identificación y clasificación de errores: sintaxis, ejecución y lógica}
 
 Los errores de sintaxis se producen cuando las instrucciones no respetan las reglas gramaticales del lenguaje. En Python, omitir los dos puntos al final de una condición impide que el código sea interpretado correctamente. Los errores de ejecución aparecen cuando una operación no puede realizarse bajo las condiciones presentes, por ejemplo, al dividir entre cero o consultar una posición inexistente de una lista.
 
-Los errores lógicos son discrepancias entre el comportamiento implementado y el requerido. El programa puede ejecutarse normalmente, pero producir una respuesta incorrecta. \textcite[p.~13]{farrell2013} destaca que incluso una operación equivocada puede coincidir accidentalmente con el resultado esperado para una entrada específica.
+Un error lógico puede producir una respuesta correcta por coincidencia \parencite[p.~13]{farrell2013}. Si un programa suma la cantidad y el precio en lugar de multiplicarlos, con los valores 2 y 2 devuelve 4. Probar con 2 y 3 revela el defecto de inmediato. La suma da 5 y la multiplicación da 6.
 
-No toda excepción implica un defecto de diseño: una entrada inválida puede generar deliberadamente una excepción controlada para impedir que el programa continúe con datos inconsistentes. El problema surge cuando la situación no se prevé o no se gestiona de acuerdo con los requisitos.
+También hay excepciones previstas. Si el precio es negativo, el programa de presupuesto genera \Codigo{ValueError} para detener el cálculo. Una prueba que espera esa señal se considera satisfactoria cuando la recibe.
 
 \input{tablas/47-clasificacion-de-errores}
 
 \section{Técnicas básicas de depuración y corrección de errores}
 
-Depurar consiste en localizar la causa de un defecto y corregirla. No es suficiente modificar instrucciones hasta que desaparezca el síntoma; es necesario identificar por qué se produce y comprobar que la corrección no afecta otros comportamientos. \textcite[p.~13]{farrell2013} relaciona la depuración con la ejecución de múltiples conjuntos de datos.
+Para depurar la decisión de compra, empecemos por reducir el pedido a un solo artículo de 1000 céntimos y un presupuesto de 1000. Si el rechazo persiste, podemos investigarlo sin recorrer una lista larga ni sumar varios subtotales.
 
-El procedimiento recomendado comienza por reproducir el error con una entrada pequeña. Se compara el resultado con la expectativa, se formula una hipótesis sobre la causa y se examinan los estados intermedios. Luego se modifica únicamente lo necesario y se repite la prueba original, junto con las demás pruebas relacionadas.
+Conservar el caso que reproduce el fallo permite comprobar cada hipótesis y volver a ensayar la corrección con otras entradas \parencite[p.~13]{farrell2013}.
 
 \begin{enumerate}
-\item Reproducir: registrar entrada, salida y mensaje de error.
-\item Localizar: identificar el módulo y la primera instrucción que genera un estado incorrecto.
-\item Explicar: formular una hipótesis que pueda comprobarse.
-\item Corregir: aplicar un cambio concreto y justificado.
-\item Comprobar: ejecutar nuevamente las pruebas y registrar el resultado.
+\item \textbf{Reproducir.} Anotar que la compra exacta resulta rechazada.
+\item \textbf{Localizar.} Comprobar que total y presupuesto valen 1000 y el saldo vale cero.
+\item \textbf{Explicar.} Examinar si la comparación excluye la igualdad.
+\item \textbf{Corregir.} Admitir el costo igual al presupuesto, de acuerdo con R4.
+\item \textbf{Comprobar.} Repetir el caso exacto y probar un céntimo por encima y por debajo.
 \end{enumerate}
 
 \Ejemplo{Error en una condición límite}
 
 \Python{ejemplos/04-02-condicion-limite.py}
 
-La primera versión rechaza una compra que utiliza exactamente el presupuesto. El caso de frontera permite reproducir el defecto y comprobar la corrección. Para programas más amplios, un depurador permite establecer puntos de interrupción, ejecutar instrucciones paso a paso e inspeccionar variables sin agregar múltiples llamadas a \Codigo{print}.
+La primera aserción documenta el síntoma de la versión defectuosa. Las tres últimas expresan lo que se exige a la función corregida. Para examinar un programa más grande se puede detener la ejecución justo antes de la comparación e inspeccionar los dos operandos con un depurador.
 
 \section{Calidad del código: legibilidad, organización, documentación y reutilización}
 
-Un programa de calidad no solo calcula resultados correctos; también permite comprender, modificar y comprobar su funcionamiento. Los nombres expresivos, las funciones de responsabilidad definida y los comentarios pertinentes favorecen el mantenimiento. \textcite[pp.~63–64]{farrell2013} vincula el buen diseño con la selección cuidadosa de identificadores, la claridad de las instrucciones y la documentación apropiada.
+¿En qué unidad recibe el precio una función llamada \Codigo{calcular(a, b)}? El nombre \Codigo{calcular\_subtotal(cantidad, precio\_centimos)} permite responder sin abrir el cuerpo de la función. Los identificadores y una breve descripción del resultado forman parte de la documentación del programa \parencite[pp.~63–64]{farrell2013}.
 
-La legibilidad disminuye el esfuerzo requerido para entender la intención de una instrucción. La organización separa las responsabilidades y evita dependencias innecesarias. La documentación explica contratos, restricciones y decisiones que no resultan evidentes a partir del código. La reutilización permite emplear funciones en distintos escenarios sin copiar su implementación.
+En el ejemplo, la función recibe una línea válida. Esa palabra obliga a quien la llama a comprobar antes la cantidad y el precio. Los requisitos quedan repartidos entre dos tareas que pueden probarse por separado.
 
 La refactorización modifica la estructura interna de un programa sin cambiar su comportamiento observable. Debe apoyarse en pruebas que documenten ese comportamiento antes del cambio. Una función pequeña no es necesariamente mejor si fragmenta artificialmente una operación simple; el propósito es facilitar la comprensión y reducir duplicidades.
 
@@ -115,17 +115,17 @@ La refactorización modifica la estructura interna de un programa sin cambiar su
 
 \section{Introducción a la eficiencia de los algoritmos y al costo computacional}
 
-La eficiencia describe los recursos necesarios para ejecutar una solución, principalmente tiempo y memoria. El costo depende del algoritmo, del tamaño de los datos, de la implementación y del entorno de ejecución. El análisis asintótico permite estudiar cómo crece el costo cuando aumenta el tamaño n de la entrada, sin depender de una computadora específica.
+Si el pedido pasa de 10 a 100 materiales, ¿cuántas veces más habrá que calcular un subtotal? El recorrido hace una multiplicación por fila, por lo que el trabajo de esa operación se multiplica por diez. Si se compara cada fila con todas las de la lista, incluida ella misma, se pasa de 100 pares ordenados a 10\,000.
 
-La notación O grande representa una cota superior asintótica. En este nivel introductorio se utiliza para comparar órdenes de crecimiento de algoritmos sencillos. Un acceso a una posición conocida de una lista de Python requiere tiempo constante O(1), mientras que recorrer todos sus elementos requiere tiempo lineal O(n). Dos recorridos anidados de n elementos pueden producir un costo cuadrático O(n²). Una búsqueda binaria en una secuencia ordenada con acceso aleatorio reduce aproximadamente a la mitad el espacio de búsqueda en cada paso y tiene costo O(log n).
+La notación \(O\) expresa una cota superior del crecimiento del costo en función del tamaño \(n\) de la entrada. En una lista de Python, el acceso por índice cuesta \(O(1)\), un recorrido completo cuesta \(O(n)\) y el doble recorrido de todos los pares cuesta \(O(n^2)\), suponiendo operaciones de costo constante. La búsqueda binaria en una lista ordenada reduce el intervalo aproximadamente a la mitad en cada paso y requiere \(O(\log n)\) consultas \parencite{blackBinary}.
 
 \input{tablas/49-ordenes-de-crecimiento-ilustrativos}
 
-Las cifras representan conteos ilustrativos de operaciones dominantes, no tiempos medidos. Los costos constantes y el trabajo de preparación también pueden ser importantes. Ordenar una colección para realizar una sola búsqueda no necesariamente mejora el costo total.
+En la tabla contamos accesos, consultas o pares, según la fila. Una consulta al elemento central permite descartar aproximadamente la mitad de los candidatos. Con cien elementos quedan a lo sumo 50, 25, 12, 6, 3, 1 y 0 tras siete consultas fallidas.
 
 \Python{ejemplos/04-busqueda.py}
 
-En el peor caso se examinan n elementos, mientras que en el mejor se examina uno. Si se realizarán muchas consultas de pertenencia, un conjunto puede ofrecer búsquedas de costo promedio constante, a cambio de memoria adicional y un costo inicial de construcción. La elección debe considerar el patrón real de uso.
+En la búsqueda lineal del ejemplo, si la lista está vacía se realizan cero comparaciones. Si el primer elemento coincide, basta una. Cuando el código falta, hay que revisar las \(n\) posiciones \parencite{blackLinear}. Para muchas consultas de pertenencia sobre los mismos datos puede compensar construir un conjunto. Se invierte tiempo y memoria al prepararlo y, en promedio, cada consulta puede resolverse en tiempo constante.
 
 \section{Evaluación y mejora de soluciones mediante pruebas iterativas}
 
@@ -133,17 +133,17 @@ La mejora iterativa consiste en evaluar una versión, identificar oportunidades,
 
 Es recomendable registrar la versión, el defecto identificado, el cambio realizado y los resultados de las pruebas. Cuando se desea mejorar el rendimiento, se debe utilizar el mismo conjunto de datos y condiciones comparables, repetir mediciones y distinguir entre una mejora observada y una expectativa teórica.
 
-En un programa que procesa materiales, una primera versión puede calcular el total correctamente, pero aceptar cantidades negativas. Una segunda versión incorpora validación; una tercera separa el cálculo de la presentación de resultados. Cada cambio responde a un criterio verificable y conserva las reglas ya aprobadas.
+El registro siguiente distingue tres cambios. El primero modifica una comparación, el segundo incorpora una validación y el tercero reorganiza las funciones. Solo este último persigue conservar exactamente las respuestas observables.
 
 \input{tablas/50-registro-de-mejora-iterativa}
 
 \SeccionLibro[Proyecto integrador]{Proyecto integrador. Control de presupuesto para materiales}\label{sec:proyecto-integrador}
 
-El proyecto retoma la situación de los capítulos 1 a 3: un aula necesita decidir si puede adquirir un conjunto de materiales con un presupuesto disponible. La solución integra las etapas del pensamiento computacional, el diseño algorítmico, la implementación y la evaluación. Se utilizan céntimos enteros para evitar imprecisiones de representación monetaria mediante números de punto flotante.
+En el aula, el responsable de la compra quiere saber cuánto gastará, si alcanza el dinero y cuánto sobrará o faltará. Usaremos los tres materiales del primer capítulo y seguiremos cada requisito hasta una comprobación concreta.
 
-El alcance se limita a una aplicación de consola con datos en memoria. No incluye persistencia, impuestos, descuentos ni autenticación. Estas restricciones simplifican la evaluación y permiten concentrarse en la corrección del algoritmo.
+El programa recibe los registros en memoria y muestra el informe en la consola. Cada precio es final y está expresado en céntimos. Se puede reproducir la compra cambiando el presupuesto o una sola fila de la lista.
 
-\Needspace{11\baselineskip}
+\Needspace{17\baselineskip}
 \subsection{Etapa 1. Análisis y especificación}
 
 \input{tablas/51-requisitos-del-proyecto}
@@ -154,48 +154,68 @@ El alcance se limita a una aplicación de consola con datos en memoria. No inclu
 
 El modelo completa el recorrido de la \RefTabla{tab:modelo-eps-del-caso-integrador}. La validación aplica R1 y R2, el cálculo aplica R3 y R4 y el informe aplica R5. Los importes se mantienen en céntimos hasta presentar el resultado.
 
+\begin{resultados}[¿Qué ocurre si falla el último registro?]
+Conserve los cuadernos y los lápices. Cambie la cantidad de cartulinas a cero. Cuando se detecta el error, el acumulador ya contiene 3450 céntimos. Mostrar ese importe como total daría la impresión de que se evaluó el pedido completo.
+
+El programa genera una excepción y sale del cálculo. El bloque que prepara el informe solo se ejecuta si la función devuelve los tres resultados. Así, el usuario recibe un aviso y puede corregir el registro antes de tomar una decisión.
+\end{resultados}
+
+\Needspace{42\baselineskip}
 \subsection{Etapa 3. Implementación en Python}
 
-\Python*{proyecto/presupuesto.py}
+\Python{proyecto/presupuesto.py}
 
-El archivo \Codigo{presupuesto.py} conserva el contrato del \RefCapitulo{cap:03-fundamentos-de-programacion}. La función recibe el presupuesto y un iterable de ternas. Devuelve total, saldo y viabilidad. Este proyecto trabaja con registros ya estructurados en memoria.
+En \Codigo{presupuesto.py}, la función \Codigo{evaluar\_compra} recibe el presupuesto y una colección de ternas. Conserva la interfaz del \RefCapitulo{cap:03-fundamentos-de-programacion}. En esta versión, \Codigo{entero\_no\_negativo} concentra la validación común del presupuesto y del precio. La cantidad exige una regla propia porque debe ser mayor que cero.
 
 \Needspace{11\baselineskip}
+\Needspace{28\baselineskip}
 \subsection{Etapa 4. Pruebas y resultados esperados}
 
-Cada fila vincula un requisito con una entrada y su resultado esperado. Los casos P01 a P03 usan los materiales de la \RefTabla{tab:datos-iniciales-del-caso-practico}. La terna del resultado contiene el total, el saldo y la viabilidad.
+Los casos P01 a P03, P12 y P13 usan los materiales de la \RefTabla{tab:datos-iniciales-del-caso-practico}. Cada terna de salida indica, en orden, el total, el saldo y la viabilidad. P14 cambia un precio para comprobar que se procesaron las cartulinas.
 
 \input{tablas/52-matriz-de-pruebas-del-proyecto}
 
 \Salida{04-proyecto-presupuesto.txt}
 
+\Needspace{7\baselineskip}
 \subsection{Etapa 5. Depuración, evaluación y mejora}
 
-Supóngase que una versión inicial utilizaba \Codigo{saldo > 0} para determinar la viabilidad. La prueba P02 revelaría que el programa rechaza una compra de presupuesto exacto. Corrija la condición a \Codigo{saldo >= 0} y vuelva a ejecutar las pruebas P01 a P11 para comprobar las demás reglas.
+Compare los casos P12, P02 y P13 en ese orden. Cuando el presupuesto pasa de 4649 a 4650 y a 4651 céntimos, el saldo pasa de \ensuremath{-}1 a 0 y a 1. La condición \Codigo{saldo > 0} solo acepta el último caso. La regla R4 exige aceptar también el segundo.
 
 La función \Codigo{evaluar\_compra} recorre los \(n\) materiales. Bajo el modelo de costo constante por registro, su tiempo es \(O(n)\) y su espacio auxiliar, \(O(1)\). La colección de entrada ocupa espacio proporcional a \(n\). El cálculo acumula los subtotales sin construir una segunda lista.
 
-Una posible ampliación consiste en permitir el registro interactivo de materiales y generar un informe por categorías. Antes de implementar estas funciones se deben actualizar los requisitos, decidir cómo tratar categorías desconocidas y diseñar nuevos casos de prueba. Las reglas existentes deben mantenerse mediante pruebas de regresión.
+Para ampliar el informe, el grupo propone destacar el material de mayor subtotal. Los lápices y las cartulinas empatan en S/ 12,00. Si se retiran los cuadernos, ambos compartirán el primer lugar. Antes de programar el cambio, acuerde cómo mostrar el empate y qué informar con la lista vacía.
+
+\Needspace{22\baselineskip}
+\begin{resultados}[Una prueba que distingue las dos reglas]
+En \Codigo{test\_presupuesto.py}, el método \Codigo{setUp} prepara los datos de cada prueba. El método \Codigo{test\_exacto} comprueba el resultado de gastar todo el presupuesto.
+
+\Python[firstline=1,lastline=9]{proyecto/test_presupuesto.py}
+\Python[firstline=15,lastline=17]{proyecto/test_presupuesto.py}
+
+Para ejecutar las catorce pruebas, abra la carpeta \Codigo{recursos/proyecto} del \href{https://github.com/velnae/libro-latex/tree/main/recursos/proyecto}{repositorio del libro} y ejecute \Codigo{python3 -m unittest -v}. En una copia del programa cambie temporalmente \Codigo{saldo >= 0} por \Codigo{saldo > 0}. Fallan P02, P04 y P10. Los tres casos dejan el saldo en cero, aunque corresponden a compras distintas.
+\end{resultados}
 
 \SeccionLibro{Cierre del capítulo}
 
 \subsection{Resumen}
 
-La verificación y la validación permiten evaluar una solución desde perspectivas complementarias. El diseño de casos de prueba exige resultados esperados independientes, datos normales, límites e inválidos. La depuración identifica y corrige causas de errores, mientras que la refactorización y el análisis de eficiencia favorecen la mantenibilidad y el uso adecuado de recursos. El proyecto integrador demuestra cómo estas prácticas se vinculan con el análisis, el diseño y la implementación de una solución.
+Una compra exacta, una lista vacía sin presupuesto y dos lápices gratuitos con presupuesto cero revelan el mismo error de comparación. En cambio, para detectar que se leyó dos veces la misma fila hubo que variar un precio. Diseñar una prueba empieza por imaginar una equivocación y elegir datos que permitan observarla.
 
 \Needspace{11\baselineskip}
 \subsection{Términos clave}
 
 \input{tablas/53-glosario-del-capitulo-4}
 
+\Needspace{16\baselineskip}
 \subsection{Preguntas de comprensión}
 
 \begin{enumerate}
 \item ¿En qué se distinguen verificación y validación?
-\item ¿Por qué una ejecución correcta no garantiza la ausencia de defectos?
+\item ¿Por qué un total correcto podría ocultar que se omitieron las cartulinas?
 \item ¿Cómo se establece un resultado esperado independiente?
 \item ¿Qué diferencia existe entre pruebas unitarias y de integración?
-\item ¿Qué datos utilizaría para probar un intervalo cerrado?
+\item ¿Qué datos usaría para comprobar una nota entera que debe estar entre 0 y 20, ambos incluidos?
 \item ¿Qué información contiene una tabla de seguimiento?
 \item ¿Cómo se distingue un error lógico de uno de ejecución?
 \item ¿Qué ventajas tiene reproducir un defecto antes de modificar el código?
